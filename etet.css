@@ -4491,3 +4491,6 @@ p.text-light { opacity: 0.6; }
   .media-cols[data-cols="12"] { grid-column: span 12 / span 12; }
   .media-cols[data-cols="12"][data-side="right" i] { grid-column: span 12 / -1; }
 }
+
+/* media-layer: warstwa galerii pionowej (item COLS/FIT) kryje cale tlo, zeby nizsze warstwy nie przeswitywaly obok mniejszego pola */
+.media-layer { background: var(--theme-background); }
