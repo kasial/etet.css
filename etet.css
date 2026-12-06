@@ -4426,24 +4426,24 @@ p.text-light { opacity: 0.6; }
   .ratio[data-ratio-mobile] { aspect-ratio: var(--ratio-mobile, var(--ratio, 16/9)); }
 }
 
-/* media-fit: wielkosc zawartosci slotu (ikona/zdjecie) w % szerokosci ramki. Pole FIT w GALL.VERTICAL.MEDIAS-ITEM-HALF -> data-fit-width. CSS bez JS, dziala tez w Designerze; celuje w svg/img/video na dowolnej glebokosci, wiec nie zalezy od opakowania slotu. */
-.media-fit[data-fit-width] :is(svg, img, video) { display: block; height: auto; margin-inline: auto; max-width: 100%; }
-.media-fit[data-fit-width="10"] :is(svg, img, video) { width: 10%; }
-.media-fit[data-fit-width="15"] :is(svg, img, video) { width: 15%; }
-.media-fit[data-fit-width="20"] :is(svg, img, video) { width: 20%; }
-.media-fit[data-fit-width="25"] :is(svg, img, video) { width: 25%; }
-.media-fit[data-fit-width="30"] :is(svg, img, video) { width: 30%; }
-.media-fit[data-fit-width="35"] :is(svg, img, video) { width: 35%; }
-.media-fit[data-fit-width="40"] :is(svg, img, video) { width: 40%; }
-.media-fit[data-fit-width="45"] :is(svg, img, video) { width: 45%; }
-.media-fit[data-fit-width="50"] :is(svg, img, video) { width: 50%; }
-.media-fit[data-fit-width="55"] :is(svg, img, video) { width: 55%; }
-.media-fit[data-fit-width="60"] :is(svg, img, video) { width: 60%; }
-.media-fit[data-fit-width="65"] :is(svg, img, video) { width: 65%; }
-.media-fit[data-fit-width="70"] :is(svg, img, video) { width: 70%; }
-.media-fit[data-fit-width="75"] :is(svg, img, video) { width: 75%; }
-.media-fit[data-fit-width="80"] :is(svg, img, video) { width: 80%; }
-.media-fit[data-fit-width="85"] :is(svg, img, video) { width: 85%; }
-.media-fit[data-fit-width="90"] :is(svg, img, video) { width: 90%; }
-.media-fit[data-fit-width="95"] :is(svg, img, video) { width: 95%; }
-.media-fit[data-fit-width="100"] :is(svg, img, video) { width: 100%; }
+/* media-fit: wielkosc zawartosci slotu (ikona/zdjecie) w % szerokosci ramki. Pole FIT w GALL.VERTICAL.MEDIAS-ITEM-HALF -> data-fit-width. CSS bez JS, dziala tez w Designerze. Szerokosc dostaje BEZPOSREDNIE dziecko slotu (div albo svg/img), bo ikony maja korzen raz jako div, raz jako svg. */
+.media-fit[data-fit-width] > * { max-width: 100%; }
+.media-fit[data-fit-width="10"] > * { width: 10%; }
+.media-fit[data-fit-width="15"] > * { width: 15%; }
+.media-fit[data-fit-width="20"] > * { width: 20%; }
+.media-fit[data-fit-width="25"] > * { width: 25%; }
+.media-fit[data-fit-width="30"] > * { width: 30%; }
+.media-fit[data-fit-width="35"] > * { width: 35%; }
+.media-fit[data-fit-width="40"] > * { width: 40%; }
+.media-fit[data-fit-width="45"] > * { width: 45%; }
+.media-fit[data-fit-width="50"] > * { width: 50%; }
+.media-fit[data-fit-width="55"] > * { width: 55%; }
+.media-fit[data-fit-width="60"] > * { width: 60%; }
+.media-fit[data-fit-width="65"] > * { width: 65%; }
+.media-fit[data-fit-width="70"] > * { width: 70%; }
+.media-fit[data-fit-width="75"] > * { width: 75%; }
+.media-fit[data-fit-width="80"] > * { width: 80%; }
+.media-fit[data-fit-width="85"] > * { width: 85%; }
+.media-fit[data-fit-width="90"] > * { width: 90%; }
+.media-fit[data-fit-width="95"] > * { width: 95%; }
+.media-fit[data-fit-width="100"] > * { width: 100%; }
