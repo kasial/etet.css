@@ -40,6 +40,9 @@ runPart('tlo i header', () => {
        data-figure-color="blue"        kolor tla samego pola: nazwa zmiennej lub #hex;
                                        "transparent" albo puste = brak koloru
 
+     Dowolny element z klasa .bg-color:
+       data-bg-color="blue"            ustawia --bg-color (nazwa zmiennej lub #hex); klasa .bg-color robi z tego tlo
+
      Tlo zmienia sie wg sekcji na srodku ekranu, header wg sekcji pod nim. */
   (() => {
     // kolory nazwane = zmienne z Webflow (--white, --blue ...); nowe dodajesz w panelu Variables
@@ -82,6 +85,12 @@ runPart('tlo i header', () => {
     document.querySelectorAll('[data-figure-color]').forEach((el) => {
       const color = readColor(el.getAttribute('data-figure-color'));
       if (color) el.style.backgroundColor = color.css;
+    });
+
+    /* ---------- kolor tla dowolnego elementu: klasa .bg-color + data-bg-color ---------- */
+    document.querySelectorAll('[data-bg-color]').forEach((el) => {
+      const color = readColor(el.getAttribute('data-bg-color'));
+      if (color) el.style.setProperty('--bg-color', color.css);
     });
 
     const items = [...document.querySelectorAll('.et, [data-background-color]:not(.site-background)')]
