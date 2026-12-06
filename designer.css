@@ -40,6 +40,28 @@
 [data-ratio="5/3"] { --ratio: 5/3; }
 [data-ratio="3/5"] { --ratio: 3/5; }
 
+
+/* Designer: skrypt tam nie dziala, wiec popularne szerokosci data-scale ustawiamy tutaj (np. 50% albo samo 50). Inna wartosc = nowa linijka. */
+[data-scale="10%"], [data-scale="10"] { --scale: 10%; }
+[data-scale="15%"], [data-scale="15"] { --scale: 15%; }
+[data-scale="20%"], [data-scale="20"] { --scale: 20%; }
+[data-scale="25%"], [data-scale="25"] { --scale: 25%; }
+[data-scale="30%"], [data-scale="30"] { --scale: 30%; }
+[data-scale="35%"], [data-scale="35"] { --scale: 35%; }
+[data-scale="40%"], [data-scale="40"] { --scale: 40%; }
+[data-scale="45%"], [data-scale="45"] { --scale: 45%; }
+[data-scale="50%"], [data-scale="50"] { --scale: 50%; }
+[data-scale="55%"], [data-scale="55"] { --scale: 55%; }
+[data-scale="60%"], [data-scale="60"] { --scale: 60%; }
+[data-scale="65%"], [data-scale="65"] { --scale: 65%; }
+[data-scale="70%"], [data-scale="70"] { --scale: 70%; }
+[data-scale="75%"], [data-scale="75"] { --scale: 75%; }
+[data-scale="80%"], [data-scale="80"] { --scale: 80%; }
+[data-scale="85%"], [data-scale="85"] { --scale: 85%; }
+[data-scale="90%"], [data-scale="90"] { --scale: 90%; }
+[data-scale="95%"], [data-scale="95"] { --scale: 95%; }
+[data-scale="100%"], [data-scale="100"] { --scale: 100%; }
+
 /* TYLKO W DESIGNERZE: menu schowane, footer widoczny.
    Zeby edytowac menu na stronie, otocz regule .menu komentarzem. */
 html.wf-design-mode .menu { display: none !important; }
