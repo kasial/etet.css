@@ -1208,9 +1208,6 @@ video {
 .bg-theme-15 {
   background-color: var(--theme-text-15);
 }
-.bg-theme-15\/60 {
-  background-color: color-mix(in srgb, var(--theme-text-15) 60%, transparent);
-}
 .bg-white {
   --tw-bg-opacity: 1;
   background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
