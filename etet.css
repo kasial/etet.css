@@ -3207,60 +3207,60 @@ textarea {
   width: 100%;
   z-index: 1;
 }
-.btn.--solid {
+.btn:is(.--solid,[data-style="solid"]) {
   color: var(--theme-background);
 }
-.btn.--solid.--light {
+.btn:is(.--solid,[data-style="solid"]):is(.--light,[data-theme="light"]) {
   --theme-background: var(--white, #fff);
   --theme-text: var(--theme-background);
 }
-.btn.--solid.--dark {
+.btn:is(.--solid,[data-style="solid"]):is(.--dark,[data-theme="dark"]) {
   --theme-background: var(--white, #fff);
   --theme-text: var(--black, #000);
 }
-.btn.--solid.--blurred {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]) {
   color: var(--theme-text);
   transition: color 0.15s ease-out;
 }
-.btn.--solid.--blurred:before {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):before {
   background-color: #f2f2f2;
   opacity: 1;
 }
-.btn.--solid.--blurred:hover {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):hover {
   color: var(--theme-background);
 }
-.btn.--solid.--blurred.--foot {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--foot,[data-foot="true"]) {
   color: var(--black, #000);
 }
-.btn.--solid.--blurred.--foot:before {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--foot,[data-foot="true"]):before {
   background-color: #f2f2f2;
 }
-.btn.--solid.--blurred.--foot:after {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--foot,[data-foot="true"]):after {
   background-color: var(--black, #000);
 }
-.btn.--solid.--blurred.--foot.--light,
-.btn.--solid.--blurred.--foot:hover {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--foot,[data-foot="true"]):is(.--light,[data-theme="light"]),
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--foot,[data-foot="true"]):hover {
   color: var(--white, #fff);
 }
-.btn.--solid.--blurred.--foot.--light:before {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--foot,[data-foot="true"]):is(.--light,[data-theme="light"]):before {
   background-color: #ffffff40;
 }
-.btn.--solid.--blurred.--foot.--light:after {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--foot,[data-foot="true"]):is(.--light,[data-theme="light"]):after {
   background-color: var(--white, #fff);
 }
-.btn.--solid.--blurred.--foot.--light:hover {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--foot,[data-foot="true"]):is(.--light,[data-theme="light"]):hover {
   color: var(--black, #000);
 }
-.btn.--solid.--blurred.--light:before {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--light,[data-theme="light"]):before {
   background-color: #ffffff40;
 }
-.btn.--solid.--blurred.--light:hover {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--light,[data-theme="light"]):hover {
   color: var(--black, #000);
 }
-.btn.--solid.--blurred.--dark:hover {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--dark,[data-theme="dark"]):hover {
   color: var(--white, #fff);
 }
-.btn.--solid:before {
+.btn:is(.--solid,[data-style="solid"]):before {
   backface-visibility: hidden;
   background-color: var(--theme-text);
   border-radius: inherit;
@@ -3274,17 +3274,17 @@ textarea {
   transform-style: preserve-3d;
   z-index: 1;
 }
-.btn.--outline {
+.btn:is(.--outline,[data-style="outline"]) {
   color: var(--theme-text);
   transition: color 0.15s ease-out;
 }
-.btn.--outline.--dark {
+.btn:is(.--outline,[data-style="outline"]):is(.--dark,[data-theme="dark"]) {
   --theme-text: #8a8a8a;
 }
-.btn.--outline.--light {
+.btn:is(.--outline,[data-style="outline"]):is(.--light,[data-theme="light"]) {
   --theme-text: var(--white, #fff);
 }
-.btn.--outline:before {
+.btn:is(.--outline,[data-style="outline"]):before {
   backface-visibility: hidden;
   border: 1px solid var(--theme-text);
   border-radius: inherit;
@@ -3298,14 +3298,20 @@ textarea {
   transform-style: preserve-3d;
   z-index: 2;
 }
-.btn.--outline:hover {
+.btn:is(.--outline,[data-style="outline"]):hover {
   color: var(--theme-background);
 }
-.btn.--outline:hover.--dark {
+.btn:is(.--outline,[data-style="outline"]):hover:is(.--dark,[data-theme="dark"]) {
   color: var(--white, #fff);
 }
 .btn:hover:after {
   transform: scaleX(1);
+}
+/* Rozmycie tla: zastepuje klase backdrop-blur-md dodawana zawsze z --blurred */
+.btn[data-blurred="true"] {
+  --tw-backdrop-blur: blur(12px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur);
+  backdrop-filter: var(--tw-backdrop-blur);
 }
 
 /**********1*********/
