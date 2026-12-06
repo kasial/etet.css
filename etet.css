@@ -4425,3 +4425,6 @@ p.text-light { opacity: 0.6; }
 .ratio {
   aspect-ratio: var(--ratio, 16/9); /* w Designerze skrypt nie dziala, wiec tam zawsze 16/9 */
 }
+@media (max-width: 649px) {
+  .ratio[data-ratio-mobile] { aspect-ratio: var(--ratio-mobile, var(--ratio, 16/9)); }
+}

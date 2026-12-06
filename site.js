@@ -42,6 +42,7 @@ runPart('tlo i header', () => {
 
      Proporcje (wysokosc z szerokosci), klasa .ratio:
        data-ratio="16/9"               wysokosc auto, wyliczona z szerokosci
+       data-ratio-mobile="20/13"       to samo na telefonie (do 649px), opcjonalnie
 
      Dowolny element:
        data-scale="30%"                szerokosc elementu (samo 30 = 30%), max 100% rodzica
@@ -113,6 +114,10 @@ runPart('tlo i header', () => {
     document.querySelectorAll('[data-ratio]').forEach((el) => {
       const v = el.getAttribute('data-ratio').trim();
       if (v) el.style.setProperty('--ratio', v);
+    });
+    document.querySelectorAll('[data-ratio-mobile]').forEach((el) => {
+      const v = el.getAttribute('data-ratio-mobile').trim();
+      if (v) el.style.setProperty('--ratio-mobile', v);
     });
 
     const items = [...document.querySelectorAll('.et, [data-background-color]:not(.site-background)')]

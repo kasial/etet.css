@@ -16,6 +16,11 @@
 [data-bg-color="theme-text-15"] { --bg-color: var(--theme-text-15); }
 
 /* Designer: skrypt tam nie dziala, wiec popularne proporcje ustawiamy tutaj. Nowa proporcja = nowa linijka. */
+@media (max-width: 649px) {
+  [data-ratio-mobile="20/13"] { --ratio-mobile: 20/13; }
+  [data-ratio-mobile="16/9"] { --ratio-mobile: 16/9; }
+  [data-ratio-mobile="1"] { --ratio-mobile: 1; }
+}
 [data-ratio="1"] { --ratio: 1; }
 [data-ratio="1/1"] { --ratio: 1/1; }
 [data-ratio="16/9"] { --ratio: 16/9; }
