@@ -1198,6 +1198,7 @@ video {
 [data-ratio="4/5"] { --ratio: 4/5; }
 [data-ratio="21/9"] { --ratio: 21/9; }
 [data-ratio="10/13"] { --ratio: 10/13; }
+[data-ratio="20/13"] { --ratio: 20/13; }
 [data-ratio="13/10"] { --ratio: 13/10; }
 [data-ratio="2/1"] { --ratio: 2/1; }
 [data-ratio="1/2"] { --ratio: 1/2; }
