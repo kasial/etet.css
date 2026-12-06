@@ -4447,3 +4447,12 @@ p.text-light { opacity: 0.6; }
 .media-fit[data-fit-width="90"] > * { width: 90%; }
 .media-fit[data-fit-width="95"] > * { width: 95%; }
 .media-fit[data-fit-width="100"] > * { width: 100%; }
+
+/* media-fit, zabezpieczenie pod Safari: srodkowanie gridem zamiast flex-col (svg bez wysokosci w kolumnie flex potrafi tam zapasc sie do 0) */
+.media-fit[data-fit-width] {
+  display: grid;
+  place-items: center;
+  align-content: center;
+}
+.media-fit[data-fit-width] > * { flex: none; min-height: 0; }
+.media-fit[data-fit-width] svg { display: block; height: auto; max-width: 100%; }
