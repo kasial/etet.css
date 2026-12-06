@@ -4466,3 +4466,28 @@ p.text-light { opacity: 0.6; }
   height: 100%;
   max-width: none;
 }
+
+/* media-cols: pole mediow w galerii na N kolumn (COLUMNS 3-12) po lewej/prawej (SIDE); telefon = caly rzad */
+.media-cols { grid-column: 1 / -1; }
+@media (min-width: 650px) {
+  .media-cols[data-cols="3"] { grid-column: span 3 / span 3; }
+  .media-cols[data-cols="3"][data-side="right" i] { grid-column: span 3 / -1; }
+  .media-cols[data-cols="4"] { grid-column: span 4 / span 4; }
+  .media-cols[data-cols="4"][data-side="right" i] { grid-column: span 4 / -1; }
+  .media-cols[data-cols="5"] { grid-column: span 5 / span 5; }
+  .media-cols[data-cols="5"][data-side="right" i] { grid-column: span 5 / -1; }
+  .media-cols[data-cols="6"] { grid-column: span 6 / span 6; }
+  .media-cols[data-cols="6"][data-side="right" i] { grid-column: span 6 / -1; }
+  .media-cols[data-cols="7"] { grid-column: span 7 / span 7; }
+  .media-cols[data-cols="7"][data-side="right" i] { grid-column: span 7 / -1; }
+  .media-cols[data-cols="8"] { grid-column: span 8 / span 8; }
+  .media-cols[data-cols="8"][data-side="right" i] { grid-column: span 8 / -1; }
+  .media-cols[data-cols="9"] { grid-column: span 9 / span 9; }
+  .media-cols[data-cols="9"][data-side="right" i] { grid-column: span 9 / -1; }
+  .media-cols[data-cols="10"] { grid-column: span 10 / span 10; }
+  .media-cols[data-cols="10"][data-side="right" i] { grid-column: span 10 / -1; }
+  .media-cols[data-cols="11"] { grid-column: span 11 / span 11; }
+  .media-cols[data-cols="11"][data-side="right" i] { grid-column: span 11 / -1; }
+  .media-cols[data-cols="12"] { grid-column: span 12 / span 12; }
+  .media-cols[data-cols="12"][data-side="right" i] { grid-column: span 12 / -1; }
+}
