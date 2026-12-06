@@ -2131,9 +2131,6 @@ em {
 .cursor-grab.is-grabbing {
   cursor: grabbing;
 }
-.aspect {
-  padding-top: var(--aspect);
-}
 .uline {
   display: inline-flex;
   position: relative;
@@ -4135,11 +4132,6 @@ p.text-light { opacity: 0.6; }
   .panel [role="listitem"] h3 { font-size: clamp(15px, 2rem, 24px); }
 }
 
-/* telefon: --aspect-mobile w style elementu .aspect (bez niej dziala --aspect) */
-@media (max-width: 649px) {
-  .panel .aspect { padding-top: var(--aspect-mobile, var(--aspect)); }
-}
-
 /* duze ekrany, tylko w sekcjach tekst + media (nie mozaika, nie karty):
    media na prawej polowie, pelna wysokosc sekcji */
 @media (min-width: 1440px) {
@@ -4151,7 +4143,6 @@ p.text-light { opacity: 0.6; }
     height: 100%;
     border-radius: 0;
   }
-  .panel > .site-grid > .col-span-6 > .media-fill > .aspect { padding-top: 0; }
 }
 
 
