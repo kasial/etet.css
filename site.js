@@ -40,6 +40,9 @@ runPart('tlo i header', () => {
        data-figure-color="blue"        kolor tla samego pola: nazwa zmiennej lub #hex;
                                        "transparent" albo puste = brak koloru
 
+     Grafika (svg) w .media-fit:
+       data-scale="30%"                szerokosc grafiki w polu media (samo 30 = 30%)
+
      Dowolny element z klasa .bg-color:
        data-bg-color="blue"            ustawia --bg-color (nazwa zmiennej lub #hex); klasa .bg-color robi z tego tlo
 
@@ -91,6 +94,12 @@ runPart('tlo i header', () => {
     document.querySelectorAll('[data-bg-color]').forEach((el) => {
       const color = readColor(el.getAttribute('data-bg-color'));
       if (color) el.style.setProperty('--bg-color', color.css);
+    });
+
+    /* ---------- rozmiar grafiki w polu media: data-scale="30%" (albo samo 30) -> --scale ---------- */
+    document.querySelectorAll('[data-scale]').forEach((el) => {
+      const v = el.getAttribute('data-scale').trim();
+      if (v) el.style.setProperty('--scale', /^[\d.]+$/.test(v) ? v + '%' : v);
     });
 
     const items = [...document.querySelectorAll('.et, [data-background-color]:not(.site-background)')]
