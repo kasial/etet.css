@@ -3218,46 +3218,46 @@ textarea {
   --theme-background: var(--white, #fff);
   --theme-text: var(--black, #000);
 }
-.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]) {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred]:not([data-blurred="false"])) {
   color: var(--theme-text);
   transition: color 0.15s ease-out;
 }
-.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):before {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred]:not([data-blurred="false"])):before {
   background-color: #f2f2f2;
   opacity: 1;
 }
-.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):hover {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred]:not([data-blurred="false"])):hover {
   color: var(--theme-background);
 }
-.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--foot,[data-foot="true"]) {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred]:not([data-blurred="false"])):is(.--foot,[data-foot]:not([data-foot="false"])) {
   color: var(--black, #000);
 }
-.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--foot,[data-foot="true"]):before {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred]:not([data-blurred="false"])):is(.--foot,[data-foot]:not([data-foot="false"])):before {
   background-color: #f2f2f2;
 }
-.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--foot,[data-foot="true"]):after {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred]:not([data-blurred="false"])):is(.--foot,[data-foot]:not([data-foot="false"])):after {
   background-color: var(--black, #000);
 }
-.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--foot,[data-foot="true"]):is(.--light,[data-theme="light"]),
-.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--foot,[data-foot="true"]):hover {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred]:not([data-blurred="false"])):is(.--foot,[data-foot]:not([data-foot="false"])):is(.--light,[data-theme="light"]),
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred]:not([data-blurred="false"])):is(.--foot,[data-foot]:not([data-foot="false"])):hover {
   color: var(--white, #fff);
 }
-.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--foot,[data-foot="true"]):is(.--light,[data-theme="light"]):before {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred]:not([data-blurred="false"])):is(.--foot,[data-foot]:not([data-foot="false"])):is(.--light,[data-theme="light"]):before {
   background-color: #ffffff40;
 }
-.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--foot,[data-foot="true"]):is(.--light,[data-theme="light"]):after {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred]:not([data-blurred="false"])):is(.--foot,[data-foot]:not([data-foot="false"])):is(.--light,[data-theme="light"]):after {
   background-color: var(--white, #fff);
 }
-.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--foot,[data-foot="true"]):is(.--light,[data-theme="light"]):hover {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred]:not([data-blurred="false"])):is(.--foot,[data-foot]:not([data-foot="false"])):is(.--light,[data-theme="light"]):hover {
   color: var(--black, #000);
 }
-.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--light,[data-theme="light"]):before {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred]:not([data-blurred="false"])):is(.--light,[data-theme="light"]):before {
   background-color: #ffffff40;
 }
-.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--light,[data-theme="light"]):hover {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred]:not([data-blurred="false"])):is(.--light,[data-theme="light"]):hover {
   color: var(--black, #000);
 }
-.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred="true"]):is(.--dark,[data-theme="dark"]):hover {
+.btn:is(.--solid,[data-style="solid"]):is(.--blurred,[data-blurred]:not([data-blurred="false"])):is(.--dark,[data-theme="dark"]):hover {
   color: var(--white, #fff);
 }
 .btn:is(.--solid,[data-style="solid"]):before {
@@ -3308,7 +3308,7 @@ textarea {
   transform: scaleX(1);
 }
 /* Rozmycie tla: zastepuje klase backdrop-blur-md dodawana zawsze z --blurred */
-.btn[data-blurred="true"] {
+.btn[data-blurred]:not([data-blurred="false"]) {
   --tw-backdrop-blur: blur(12px);
   -webkit-backdrop-filter: var(--tw-backdrop-blur);
   backdrop-filter: var(--tw-backdrop-blur);
