@@ -951,3 +951,42 @@ runPart('mala lista', () => {
     }
   });
 });
+
+/* =================== 13. TWARDE SPACJE (sieroty) =================== */
+// Po krotkich slowach (a, i, o, u, w, z, do, na, od, po, za, ze, we, ku, ma, to, ze) wstawia
+// spacje nierozdzielajaca, a przed myslnikiem/pauza (osobno stojacym) tez, zeby wiersz
+// nie konczyl sie takim slowem ani nie zaczynal od pauzy. Teksty w <main>; pomija przyciski,
+// stopke, kod i elementy z data-nbsp="off". W Designerze nie dziala, tylko na stronie.
+document.addEventListener('DOMContentLoaded', () => runPart('twarde spacje', () => {
+  const NBSP = ' ';
+  const words = 'a|i|o|u|w|z|do|na|od|po|za|ze|we|ku|ma|to|że';
+  const short = new RegExp('(^|[\\s(„"«])(' + words + ')[ \\t\\n]+(?=\\S)', 'giu');
+  const dash = /[ \t\n]+([–—-])(?=[ \t\n])/g;
+  const skip = 'a.btn, button, footer, script, style, svg, textarea, code, pre, [data-nbsp="off"]';
+
+  const fix = (text) => {
+    let out = text;
+    for (let i = 0; i < 3; i += 1) {
+      const next = out.replace(short, '$1$2' + NBSP);
+      if (next === out) break;
+      out = next;
+    }
+    return out.replace(dash, NBSP + '$1');
+  };
+
+  const root = document.querySelector('main');
+  if (!root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+
+  let changed = false;
+  nodes.forEach((node) => {
+    const parent = node.parentElement;
+    if (!parent || parent.closest(skip)) return;
+    const fixed = fix(node.nodeValue);
+    if (fixed !== node.nodeValue) { node.nodeValue = fixed; changed = true; }
+  });
+
+  if (changed) window.ScrollTrigger?.refresh();
+}));
