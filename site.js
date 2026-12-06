@@ -40,6 +40,9 @@ runPart('tlo i header', () => {
        data-figure-color="blue"        kolor tla samego pola: nazwa zmiennej lub #hex;
                                        "transparent" albo puste = brak koloru
 
+     Proporcje (wysokosc z szerokosci), klasa .ratio:
+       data-ratio="16/9"               wysokosc auto, wyliczona z szerokosci
+
      Dowolny element:
        data-scale="30%"                szerokosc elementu (samo 30 = 30%), max 100% rodzica
 
@@ -100,6 +103,12 @@ runPart('tlo i header', () => {
     document.querySelectorAll('[data-scale]').forEach((el) => {
       const v = el.getAttribute('data-scale').trim();
       if (v) el.style.setProperty('--scale', /^[\d.]+$/.test(v) ? v + '%' : v);
+    });
+
+    /* ---------- proporcje elementu: klasa .ratio + data-ratio="16/9" -> --ratio ---------- */
+    document.querySelectorAll('[data-ratio]').forEach((el) => {
+      const v = el.getAttribute('data-ratio').trim();
+      if (v) el.style.setProperty('--ratio', v);
     });
 
     const items = [...document.querySelectorAll('.et, [data-background-color]:not(.site-background)')]
