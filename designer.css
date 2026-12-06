@@ -1,0 +1,45 @@
+/* =========================================================
+   designer.css - reguly TYLKO do podgladu w Designerze Webflow
+   (na stronie dzialaja skrypty z site.js; tu odtwarzamy ich efekt,
+   bo w Designerze skrypty sie nie uruchamiaja).
+   Ladowane z etet.css przez @import.
+   ========================================================= */
+
+/* Designer: skrypt tam nie dziala, wiec kolory z nazwy (zmienne) ustawiamy tutaj. Nowy kolor w Variables = nowa linijka. */
+[data-bg-color="red"] { --bg-color: var(--red); }
+[data-bg-color="white"] { --bg-color: var(--white); }
+[data-bg-color="black"] { --bg-color: var(--black); }
+[data-bg-color="blue"] { --bg-color: var(--blue); }
+[data-bg-color="orange"] { --bg-color: var(--orange); }
+[data-bg-color="yellow"] { --bg-color: var(--yellow); }
+[data-bg-color="green"] { --bg-color: var(--green); }
+[data-bg-color="theme-text-15"] { --bg-color: var(--theme-text-15); }
+
+/* Designer: skrypt tam nie dziala, wiec popularne proporcje ustawiamy tutaj. Nowa proporcja = nowa linijka. */
+[data-ratio="1"] { --ratio: 1; }
+[data-ratio="1/1"] { --ratio: 1/1; }
+[data-ratio="16/9"] { --ratio: 16/9; }
+[data-ratio="9/16"] { --ratio: 9/16; }
+[data-ratio="4/3"] { --ratio: 4/3; }
+[data-ratio="3/4"] { --ratio: 3/4; }
+[data-ratio="3/2"] { --ratio: 3/2; }
+[data-ratio="2/3"] { --ratio: 2/3; }
+[data-ratio="5/4"] { --ratio: 5/4; }
+[data-ratio="4/5"] { --ratio: 4/5; }
+[data-ratio="21/9"] { --ratio: 21/9; }
+[data-ratio="10/13"] { --ratio: 10/13; }
+[data-ratio="20/13"] { --ratio: 20/13; }
+[data-ratio="13/10"] { --ratio: 13/10; }
+[data-ratio="2/1"] { --ratio: 2/1; }
+[data-ratio="1/2"] { --ratio: 1/2; }
+[data-ratio="5/3"] { --ratio: 5/3; }
+[data-ratio="3/5"] { --ratio: 3/5; }
+
+/* TYLKO W DESIGNERZE: menu schowane, footer widoczny.
+   Zeby edytowac menu na stronie, otocz regule .menu komentarzem. */
+html.wf-design-mode .menu { display: none !important; }
+html.wf-design-mode .sf { position: relative !important; }
+html.wf-design-mode .sf [data-opacity] { display: none !important; }
+
+/* w Designerze widac pierwsze logo */
+html.wf-design-mode .logo-reel > :first-child { opacity: 1; }
