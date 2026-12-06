@@ -1174,7 +1174,7 @@ video {
   max-width: 100%;
 }
 .ratio {
-  aspect-ratio: var(--ratio);
+  aspect-ratio: var(--ratio, 16/9); /* w Designerze skrypt nie dziala, wiec tam zawsze 16/9 */
 }
 .bg-black {
   --tw-bg-opacity: 1;
