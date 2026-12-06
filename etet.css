@@ -1169,6 +1169,15 @@ video {
 .bg-color {
   background-color: var(--bg-color);
 }
+/* Designer: skrypt tam nie dziala, wiec kolory z nazwy (zmienne) ustawiamy tutaj. Nowy kolor w Variables = nowa linijka. */
+[data-bg-color="red"] { --bg-color: var(--red); }
+[data-bg-color="white"] { --bg-color: var(--white); }
+[data-bg-color="black"] { --bg-color: var(--black); }
+[data-bg-color="blue"] { --bg-color: var(--blue); }
+[data-bg-color="orange"] { --bg-color: var(--orange); }
+[data-bg-color="yellow"] { --bg-color: var(--yellow); }
+[data-bg-color="green"] { --bg-color: var(--green); }
+[data-bg-color="theme-text-15"] { --bg-color: var(--theme-text-15); }
 [data-scale] {
   width: var(--scale);
   max-width: 100%;

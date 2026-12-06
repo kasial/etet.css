@@ -95,8 +95,12 @@ runPart('tlo i header', () => {
 
     /* ---------- kolor tla dowolnego elementu: klasa .bg-color + data-bg-color ---------- */
     document.querySelectorAll('[data-bg-color]').forEach((el) => {
-      const color = readColor(el.getAttribute('data-bg-color'));
-      if (color) el.style.setProperty('--bg-color', color.css);
+      const raw = el.getAttribute('data-bg-color').trim();
+      const color = readColor(raw);
+      if (!color) return;
+      // nazwa zmiennej: zostaje var(--nazwa), zeby kolor zmienial sie razem z motywem
+      const isVar = /^[A-Za-z0-9_-]+$/.test(raw) && getComputedStyle(root).getPropertyValue('--' + raw.replace(/^--/, '').toLowerCase()).trim();
+      el.style.setProperty('--bg-color', isVar ? 'var(--' + raw.replace(/^--/, '').toLowerCase() + ')' : color.css);
     });
 
     /* ---------- szerokosc dowolnego elementu: data-scale="30%" (albo samo 30) -> --scale ---------- */
