@@ -953,13 +953,13 @@ runPart('mala lista', () => {
 });
 
 /* =================== 13. TWARDE SPACJE (sieroty) =================== */
-// Po krotkich slowach (a, i, o, u, w, z, do, na, od, po, za, ze, we, ku, ma, to, co, ze) wstawia
+// Po krotkich slowach (a, i, o, u, w, z, do, na, od, po, za, ze, we, ku, ma, to, co, by, bo, ze) wstawia
 // spacje nierozdzielajaca, a przed myslnikiem/pauza (osobno stojacym) tez, zeby wiersz
 // nie konczyl sie takim slowem ani nie zaczynal od pauzy. Teksty w <main>; pomija przyciski,
 // stopke, kod i elementy z data-nbsp="off". W Designerze nie dziala, tylko na stronie.
 document.addEventListener('DOMContentLoaded', () => runPart('twarde spacje', () => {
   const NBSP = ' ';
-  const words = 'a|i|o|u|w|z|do|na|od|po|za|ze|we|ku|ma|to|co|że';
+  const words = 'a|i|o|u|w|z|do|na|od|po|za|ze|we|ku|ma|to|co|by|bo|że';
   const short = new RegExp('(^|[\\s(„"«])(' + words + ')[ \\t\\n]+(?=\\S)', 'giu');
   const dash = /[ \t\n]+([–—-])(?=[ \t\n])/g;
   const skip = 'a.btn, button, footer, script, style, svg, textarea, code, pre, [data-nbsp="off"]';
