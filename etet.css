@@ -4453,6 +4453,7 @@ p.text-light { opacity: 0.6; }
   display: grid;
   place-items: center;
   align-content: center;
+  grid-template-columns: minmax(0, 1fr);
 }
 .media-fit[data-fit-width] > * { flex: none; min-height: 0; }
 .media-fit[data-fit-width] svg { display: block; height: auto; max-width: 100%; }
