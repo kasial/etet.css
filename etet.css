@@ -1169,10 +1169,9 @@ video {
 .bg-color {
   background-color: var(--bg-color);
 }
-.media-fit [data-scale] {
-  width: var(--scale, 100%);
+[data-scale] {
+  width: var(--scale);
   max-width: 100%;
-  height: auto;
 }
 .bg-black {
   --tw-bg-opacity: 1;
