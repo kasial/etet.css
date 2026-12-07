@@ -469,7 +469,7 @@ document.addEventListener('DOMContentLoaded', () => runPart('przesuwanie', () =>
 /* tryb slajdow dla czesci 7 */
 function panelSlides(lenis, panels) {
   /* >>> TU ZMIENIASZ ZMIANE SLAJDU <<< */
-  const DURATION = 0.8;    // czas przejscia w sekundach
+  const DURATION = 0.9;    // czas przejscia w sekundach
   const QUIET = 180;       // ms ciszy, po ktorych ruch na myszce/gladziku liczy sie jako nowy
   const START = 4;         // ile ruchu (px) wystarczy, zeby zmienic slajd
   const SWIPE = 40;        // minimalny ruch palcem w px
