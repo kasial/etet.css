@@ -148,11 +148,10 @@ progress {
 .font-medium, .heading {
   font-weight: var(--medium);
 }
-.heading {
-  text-box-edge: cap alphabetic;
 
 }
 .trim-both {
+   text-box-edge: cap alphabetic;
   text-box-trim: trim-both;
 }
 .leading-12 {
