@@ -150,7 +150,10 @@ progress {
 }
 .heading {
   text-box-edge: cap alphabetic;
-text-box-trim: trim-both;
+
+}
+.trim-both {
+  text-box-trim: trim-both;
 }
 .leading-12 {
   line-height:1.2;
