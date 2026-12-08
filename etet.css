@@ -1631,6 +1631,9 @@ video {
     font-size: 3.5rem;
   }
 }
+.txt h2 {
+  font-weight: var(--medium);
+}
 .footer-1 {
   font-size: 3.4rem;
   line-height: 1.15;
