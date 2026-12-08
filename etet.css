@@ -2102,13 +2102,13 @@ em {
   }
 }
 .media-fill img,
-.media-fill video {
+.media-fill video,
+.media-fill mux-player {
   height: 100%;
-  left: 0;
+  inset: 0;
   -o-object-fit: cover;
   object-fit: cover;
   position: absolute;
-  top: 0;
   width: 100%;
   z-index: 2;
 }
@@ -2118,13 +2118,13 @@ em {
   object-position: top !important;
 }
 .media-contain img,
-.media-contain video {
+.media-contain video,
+.media-contain mux-player {
   height: 100%;
-  left: 0;
+  inset: 0;
   -o-object-fit: contain;
   object-fit: contain;
   position: absolute;
-  top: 0;
   width: 100%;
 }
 .cursor-grab {
