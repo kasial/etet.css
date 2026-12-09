@@ -4504,3 +4504,6 @@ p.text-light { opacity: 0.6; }
 
 /* media-layer: warstwa galerii pionowej (item COLS/FIT) kryje cale tlo, zeby nizsze warstwy nie przeswitywaly obok mniejszego pola */
 .media-layer { background: var(--theme-background); }
+
+/* logo reel: style .cls-* z embeda na stronie nie przemalowuja logotypow, kolor idzie z currentColor */
+.logo-reel svg [class] { fill: currentColor; stroke: none; }
