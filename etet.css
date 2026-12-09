@@ -4518,3 +4518,15 @@ p.text-light { opacity: 0.6; }
   cursor: pointer;
 }
 .dz-filter[aria-pressed="true"] { background: var(--theme-text, #000); border-color: var(--theme-text, #000); color: var(--theme-background, #fff); }
+
+/* glosarium: pole wyszukiwania nad lista */
+.gl-search {
+  width: 100%;
+  margin-bottom: 2.4rem;
+  padding: 1.2rem 2rem;
+  border: 1px solid currentColor;
+  border-radius: 10rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}

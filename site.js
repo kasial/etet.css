@@ -1049,3 +1049,19 @@ document.addEventListener('DOMContentLoaded', () => runPart('wspolna lista', () 
 
   buttons.forEach((button) => button.addEventListener('click', (event) => { event.preventDefault(); show(button.dataset.filter); }));
 }));
+
+/* =================== 15. GLOSARIUM: wyszukiwarka hasel =================== */
+// Pole .gl-search nad lista CMS. Zostawia wiersze, w ktorych nazwa lub opis zawiera
+// wpisany tekst; wielkosc liter i polskie znaki nie maja znaczenia.
+document.addEventListener('DOMContentLoaded', () => runPart('glosarium', () => {
+  const input = document.querySelector('.gl-search');
+  if (!input) return;
+  const rows = [...(input.closest('.et') || document).querySelectorAll('.w-dyn-item')];
+  const clean = (text) => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').replace(/\s+/g, ' ').trim();
+
+  input.addEventListener('input', () => {
+    const wanted = clean(input.value);
+    rows.forEach((row) => { row.style.display = clean(row.textContent).includes(wanted) ? '' : 'none'; });
+    window.ScrollTrigger?.refresh();
+  });
+}));
