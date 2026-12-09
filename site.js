@@ -1010,7 +1010,7 @@ document.addEventListener('DOMContentLoaded', () => runPart('twarde spacje', () 
 /* =================== 14. DOOKOLA ZDROWIA: wspolna lista i filtry =================== */
 // Strona ma przyciski .dz-filter i kilka list CMS w jednym .article-list. Skrypt zbiera
 // kafelki do pierwszej listy, uklada od najnowszych i filtruje po kategorii widocznej
-// w kafelku (LABEL = nazwa kategorii = data-filter przycisku).
+// w kafelku: LABEL to nazwy kategorii po przecinku, takie jak data-filter przyciskow.
 document.addEventListener('DOMContentLoaded', () => runPart('wspolna lista', () => {
   const buttons = [...document.querySelectorAll('.dz-filter')];
   const list = document.querySelector('.article-list');
@@ -1040,7 +1040,8 @@ document.addEventListener('DOMContentLoaded', () => runPart('wspolna lista', () 
     const wanted = clean(filter);
     items.forEach((item) => {
       const label = clean(item.querySelector('.article-list-item .body-large')?.textContent || '');
-      item.style.display = filter === '*' || label === wanted ? '' : 'none';
+      const names = label.split(',').map((name) => name.trim());
+      item.style.display = filter === '*' || names.includes(wanted) ? '' : 'none';
     });
     buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
     window.ScrollTrigger?.refresh();
