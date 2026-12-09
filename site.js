@@ -308,13 +308,29 @@ document.addEventListener('DOMContentLoaded', () => runPart('footer', () => {
     end: () => `+=${getFooterHeight()}`,
     scrub: true,
     onUpdate: (self) => updateFooterReveal(self.progress),
-    onRefresh: () => {
+    onRefresh: (self) => {
       updateFooterSpace();
-      updateFooterReveal(0);
+      updateFooterReveal(self.progress);
     },
   });
 
   window.addEventListener('resize', updateFooterSpace);
+
+  // tresc doladowana pozniej (np. posty Elfsight, "Zaladuj wiecej") zmienia wysokosc
+  // strony: przeliczamy punkty ScrollTriggera, inaczej footer odslania sie za wczesnie
+  if (window.ResizeObserver) {
+    const content = footer.parentElement;
+    let lastHeight = content.offsetHeight;
+    let timer;
+    new ResizeObserver(() => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (content.offsetHeight === lastHeight) return;
+        lastHeight = content.offsetHeight;
+        ScrollTrigger.refresh();
+      }, 200);
+    }).observe(content);
+  }
 }));
 
 /* =================== 4. LOGO REEL =================== */
