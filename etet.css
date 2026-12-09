@@ -414,6 +414,7 @@ progress {
 ::-webkit-file-upload-button {
   -webkit-appearance: button;
   font: inherit;
+  text-decoration: none;
 }
 summary {
   display: list-item;
@@ -4514,6 +4515,7 @@ p.text-light { opacity: 0.6; }
   background: transparent;
   color: inherit;
   font: inherit;
+  text-decoration: none;
   cursor: pointer;
 }
 .dz-filter[aria-pressed="true"] { background: var(--theme-text, #000); border-color: var(--theme-text, #000); color: var(--theme-background, #fff); }

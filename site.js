@@ -1046,5 +1046,5 @@ document.addEventListener('DOMContentLoaded', () => runPart('wspolna lista', () 
     window.ScrollTrigger?.refresh();
   };
 
-  buttons.forEach((button) => button.addEventListener('click', () => show(button.dataset.filter)));
+  buttons.forEach((button) => button.addEventListener('click', (event) => { event.preventDefault(); show(button.dataset.filter); }));
 }));
