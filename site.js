@@ -1006,3 +1006,45 @@ document.addEventListener('DOMContentLoaded', () => runPart('twarde spacje', () 
 
   if (changed) window.ScrollTrigger?.refresh();
 }));
+
+/* =================== 14. DOOKOLA ZDROWIA: wspolna lista i filtry =================== */
+// Strona ma przyciski .dz-filter i kilka list CMS w jednym .article-list. Skrypt zbiera
+// kafelki do pierwszej listy, uklada od najnowszych i filtruje po kategorii widocznej
+// w kafelku (LABEL = nazwa kategorii = data-filter przycisku).
+document.addEventListener('DOMContentLoaded', () => runPart('wspolna lista', () => {
+  const buttons = [...document.querySelectorAll('.dz-filter')];
+  const list = document.querySelector('.article-list');
+  const target = list?.querySelector('.w-dyn-items');
+  if (!buttons.length || !target) return;
+
+  const months = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
+  const clean = (text) => text.replace(/\s+/g, ' ').trim().toLowerCase();
+
+  // "czerwiec 9, 2026" (tak Webflow pisze daty po polsku)
+  const time = (item) => {
+    const text = clean(item.querySelector('.article-list-item .opacity-60')?.textContent || '');
+    const parts = text.match(/^(\S+) (\d{1,2}), (\d{4})$/);
+    if (!parts) return Date.parse(text) || 0;
+    const month = months.findIndex((name) => parts[1].startsWith(name));
+    return month < 0 ? Date.parse(text) || 0 : new Date(+parts[3], month, +parts[2]).getTime();
+  };
+
+  const items = [...list.querySelectorAll('.w-dyn-item')].sort((a, b) => time(b) - time(a));
+  items.forEach((item) => target.appendChild(item));
+  list.querySelectorAll('.w-dyn-list').forEach((wrapper) => {
+    if (!wrapper.contains(target)) wrapper.style.display = 'none';
+    else wrapper.querySelector('.w-dyn-empty')?.remove();
+  });
+
+  const show = (filter) => {
+    const wanted = clean(filter);
+    items.forEach((item) => {
+      const label = clean(item.querySelector('.article-list-item .body-large')?.textContent || '');
+      item.style.display = filter === '*' || label === wanted ? '' : 'none';
+    });
+    buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
+    window.ScrollTrigger?.refresh();
+  };
+
+  buttons.forEach((button) => button.addEventListener('click', () => show(button.dataset.filter)));
+}));

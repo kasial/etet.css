@@ -4504,3 +4504,16 @@ p.text-light { opacity: 0.6; }
 
 /* media-layer: warstwa galerii pionowej (item COLS/FIT) kryje cale tlo, zeby nizsze warstwy nie przeswitywaly obok mniejszego pola */
 .media-layer { background: var(--theme-background); }
+
+/* dookola zdrowia: przyciski filtrow nad lista */
+.dz-filters { display: flex; flex-wrap: wrap; gap: .8rem; }
+.dz-filter {
+  border: 1px solid currentColor;
+  border-radius: 10rem;
+  padding: .8rem 1.6rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.dz-filter[aria-pressed="true"] { background: var(--theme-text, #000); border-color: var(--theme-text, #000); color: var(--theme-background, #fff); }
