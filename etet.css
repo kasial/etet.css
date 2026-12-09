@@ -414,7 +414,6 @@ progress {
 ::-webkit-file-upload-button {
   -webkit-appearance: button;
   font: inherit;
-  text-decoration: none;
 }
 summary {
   display: list-item;
