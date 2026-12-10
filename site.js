@@ -1052,16 +1052,31 @@ document.addEventListener('DOMContentLoaded', () => runPart('wspolna lista', () 
 
 /* =================== 15. GLOSARIUM: wyszukiwarka hasel =================== */
 // Pole .gl-search nad lista CMS. Zostawia wiersze, w ktorych nazwa lub opis zawiera
-// wpisany tekst; wielkosc liter i polskie znaki nie maja znaczenia.
+// wpisany tekst; wielkosc liter i polskie znaki nie maja znaczenia. Przycisk
+// [data-search-reset] obok pola i klawisz Esc czyszcza wyszukiwanie.
 document.addEventListener('DOMContentLoaded', () => runPart('glosarium', () => {
   const input = document.querySelector('.gl-search');
   if (!input) return;
   const rows = [...(input.closest('.et') || document).querySelectorAll('.w-dyn-item')];
   const clean = (text) => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').replace(/\s+/g, ' ').trim();
 
-  input.addEventListener('input', () => {
+  // przycisk z atrybutem data-search-reset (x) obok pola: widac go tylko, gdy cos wpisano
+  const reset = input.parentElement.querySelector('[data-search-reset]');
+
+  const filter = () => {
     const wanted = clean(input.value);
     rows.forEach((row) => { row.style.display = clean(row.textContent).includes(wanted) ? '' : 'none'; });
+    if (reset) reset.hidden = !input.value;
     window.ScrollTrigger?.refresh();
-  });
+  };
+
+  const clear = () => {
+    input.value = '';
+    filter();
+    input.focus();
+  };
+
+  input.addEventListener('input', filter);
+  input.addEventListener('keydown', (event) => { if (event.key === 'Escape') { event.preventDefault(); clear(); } });
+  reset?.addEventListener('click', clear);
 }));

@@ -4538,6 +4538,8 @@ p.text-light { opacity: 0.6; }
   color: inherit;
   font: inherit;
 }
+/* glosarium: bez wbudowanego krzyzyka przegladarki, jest wlasny przycisk [data-search-reset] */
+.gl-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 /* lista CMS z wierszami li.border-t: pierwszy wiersz bez gornej linii (kazde li siedzi we wlasnym .w-dyn-item,
    dlatego li:first-of-type lapalo wszystkie wiersze) */
 .w-dyn-item:first-child > li.border-t { border-top-width: 0; }
