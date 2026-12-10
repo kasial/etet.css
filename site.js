@@ -1112,25 +1112,45 @@ document.addEventListener('DOMContentLoaded', () => runPart('hero gasnie', () =>
 
 /* =================== 17. ODSLANIANIE MEDIOW [data-animate="reveal"] =================== */
 // Pole media (FIGURE.MEDIA-FILL.RATIO z ANIMATION = reveal) wjezdza na ekran pomniejszone
-// i rosnie do pelnej wielkosci, gdy przewijasz. Pelna wielkosc osiaga, gdy dol pola
-// dojdzie do dolu ekranu. Ruch idzie razem z przewijaniem (w obie strony).
-// Przy "ogranicz ruch" nie dziala.
+// i rosnie do pelnej wielkosci, gdy przewijasz. Ruch idzie razem z przewijaniem (w obie strony).
+// Pojedyncze pole: pelna wielkosc, gdy jego dol dojdzie do dolu ekranu.
+// Kilka pol obok siebie w jednej sekcji (np. MEDIA DUO): rosna razem i sa pelne,
+// gdy dol NAJKROTSZEGO z nich dojdzie do dolu ekranu. Gdy na telefonie stoja
+// jedno pod drugim, kazde rosnie osobno. Przy "ogranicz ruch" nie dziala.
 document.addEventListener('DOMContentLoaded', () => runPart('odslanianie mediow', () => {
-  const figures = document.querySelectorAll('[data-animate="reveal"]');
+  const figures = [...document.querySelectorAll('[data-animate="reveal"]')];
   if (!figures.length || !window.gsap || !window.ScrollTrigger) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   gsap.registerPlugin(ScrollTrigger);
 
-  /* >>> TU ZMIENIASZ RUCH <<< (pierwsze slowo: pole, drugie: ekran) */
-  const SCALE = 0.8;              // wielkosc na starcie (1 = pelna)
-  const START = 'top bottom';     // gora pola wchodzi od dolu ekranu
-  const END = 'bottom bottom';    // dol pola na dole ekranu: pelna wielkosc
+  /* >>> TU ZMIENIASZ RUCH <<< */
+  const SCALE = 0.8;   // wielkosc na starcie (1 = pelna)
+  const ROW = 40;      // pola, ktorych gora rozni sie o mniej niz tyle px, sa "obok siebie"
+
+  // polozenie na stronie bez wplywu skali (offsetTop nie liczy transformacji)
+  const pageTop = (el) => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
+
+  // pola z tego samego rzedu: ta sama sekcja i prawie ta sama gora
+  function rowOf(figure) {
+    const section = figure.closest('section') || document.body;
+    const top = pageTop(figure);
+    return figures.filter((other) => (other.closest('section') || document.body) === section
+      && Math.abs(pageTop(other) - top) < ROW);
+  }
 
   figures.forEach((figure) => {
     gsap.fromTo(figure, { scale: SCALE }, {
       scale: 1,
       ease: 'none',
-      scrollTrigger: { trigger: figure, start: START, end: END, scrub: true, invalidateOnRefresh: true },
+      scrollTrigger: {
+        trigger: figure,
+        // start: gora pola wchodzi od dolu ekranu (liczone bez skali, wiec rzad startuje razem)
+        start: () => pageTop(figure) - window.innerHeight,
+        // koniec: dol najkrotszego pola z rzedu na dole ekranu
+        end: () => Math.min(...rowOf(figure).map((f) => pageTop(f) + f.offsetHeight)) - window.innerHeight,
+        scrub: true,
+        invalidateOnRefresh: true,
+      },
     });
   });
 }));
