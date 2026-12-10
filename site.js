@@ -15,6 +15,7 @@
    12. MALA LISTA       .list-dd: klikniecie w .list-dd__toggle otwiera wiersz (is-open)
    16. HERO GASNIE      .media-hero: media gasna, gdy tytul minie srodek ekranu
    17. ODSLANIANIE MEDIOW  [data-animate="reveal"]: pole media rosnie od 0.8 przy przewijaniu
+   18. WYNURZANIE       [data-animate="rise"]: element wjezdza od dolu i nabiera widocznosci
 
    Kazda czesc dziala tylko, gdy znajdzie swoje elementy.
    W <head> strony zostaje maly skrypt ustawiajacy kolor na starcie. */
@@ -1148,6 +1149,42 @@ document.addEventListener('DOMContentLoaded', () => runPart('odslanianie mediow'
         start: () => pageTop(figure) - window.innerHeight,
         // koniec: dol najkrotszego pola z rzedu na dole ekranu
         end: () => Math.min(...rowOf(figure).map((f) => pageTop(f) + f.offsetHeight)) - window.innerHeight,
+        scrub: true,
+        invalidateOnRefresh: true,
+      },
+    });
+  });
+}));
+
+/* =================== 18. WYNURZANIE [data-animate="rise"] =================== */
+// Element (np. kazdy punkt LI.OBJECTIVE) jest na starcie niewidoczny i nizej.
+// Gdy jego gora wchodzi od dolu ekranu, zaczyna sie podnosic i nabierac widocznosci;
+// pelna widocznosc i docelowe miejsce osiaga, gdy gora dojdzie do polowy ekranu.
+// Kazdy element liczony osobno. Ruch idzie razem z przewijaniem (w obie strony).
+// Przy "ogranicz ruch" nie dziala.
+document.addEventListener('DOMContentLoaded', () => runPart('wynurzanie', () => {
+  const items = [...document.querySelectorAll('[data-animate="rise"]')];
+  if (!items.length || !window.gsap || !window.ScrollTrigger) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* >>> TU ZMIENIASZ RUCH <<< */
+  const DROP = 5;      // o ile rem nizej na starcie
+  const END = 0.5;     // na jakiej wysokosci ekranu koniec ruchu (0.5 = polowa)
+
+  const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  // polozenie na stronie bez wplywu przesuniecia (offsetTop nie liczy transformacji)
+  const pageTop = (el) => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
+
+  items.forEach((item) => {
+    gsap.fromTo(item, { opacity: 0, y: () => DROP * rem() }, {
+      opacity: 1,
+      y: 0,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: item,
+        start: () => pageTop(item) - window.innerHeight,          // gora na dole ekranu
+        end: () => pageTop(item) - window.innerHeight * END,     // gora na polowie ekranu
         scrub: true,
         invalidateOnRefresh: true,
       },
