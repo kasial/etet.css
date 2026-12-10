@@ -16,6 +16,7 @@
    16. HERO GASNIE      .media-hero: media gasna, gdy tytul minie srodek ekranu
    17. ODSLANIANIE MEDIOW  [data-animate="reveal"]: pole media rosnie od 0.8 przy przewijaniu
    18. WYNURZANIE       [data-animate="rise"]: element wjezdza od dolu i nabiera widocznosci
+   19. FILMY MUX        mux-player laduje sie i gra dopiero przy ekranie
 
    Kazda czesc dziala tylko, gdy znajdzie swoje elementy.
    W <head> strony zostaje maly skrypt ustawiajacy kolor na starcie. */
@@ -1200,3 +1201,48 @@ document.addEventListener('DOMContentLoaded', () => runPart('wynurzanie', () => 
     });
   });
 }));
+
+/* =================== 19. FILMY MUX DOPIERO PRZY EKRANIE =================== */
+// Odtwarzacz Mux bez playback-id nic nie pobiera. Zaraz po zaladowaniu strony filmy
+// daleko od ekranu oddaja swoj playback-id (trzymamy go w data-lazy-playback-id),
+// a dostaja go z powrotem, gdy zblizaja sie do ekranu. Poza ekranem film staje,
+// po powrocie gra dalej. Filmy w .gallery-vertical tylko sie dociagaja:
+// granie i pauze ustawia tam czesc 9. Dziala od razu (bez czekania na
+// DOMContentLoaded), zeby zatrzymac pobieranie jak najwczesniej.
+runPart('filmy mux przy ekranie', () => {
+  const players = [...document.querySelectorAll('mux-player[playback-id]')];
+  if (!players.length || !('IntersectionObserver' in window)) return;
+
+  /* >>> TU ZMIENIASZ, JAK WCZESNIE FILM SIE LADUJE <<< */
+  const AHEAD = '50% 25%'; // pol ekranu wczesniej w pionie, 1/4 w poziomie (karuzela)
+
+  const near = (el) => {
+    const r = el.getBoundingClientRect();
+    const vh = window.innerHeight; const vw = window.innerWidth;
+    return r.bottom > -vh * 0.5 && r.top < vh * 1.5 && r.right > -vw * 0.25 && r.left < vw * 1.25;
+  };
+  const managed = (player) => !!player.closest('.gallery-vertical');
+
+  players.forEach((player) => {
+    if (near(player)) return; // widoczny na starcie: laduje sie normalnie
+    player.setAttribute('data-lazy-playback-id', player.getAttribute('playback-id'));
+    player.removeAttribute('playback-id');
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ target: player, isIntersecting }) => {
+      if (isIntersecting) {
+        const id = player.getAttribute('data-lazy-playback-id');
+        if (id) {
+          player.setAttribute('playback-id', id); // autoplay z komponentu sam go uruchomi
+          player.removeAttribute('data-lazy-playback-id');
+        } else if (!managed(player) && player.hasAttribute('autoplay')) {
+          player.play?.()?.catch(() => {});
+        }
+      } else if (!managed(player)) {
+        player.pause?.();
+      }
+    });
+  }, { rootMargin: AHEAD });
+  players.forEach((player) => observer.observe(player));
+});
