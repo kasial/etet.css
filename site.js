@@ -13,6 +13,7 @@
    10. ROZWIJANE WIERSZE li z przyciskiem (.icon-toggle-v2) i trescia .h-0 pod nim
    11. DUZA LISTA       .case-list: przewijaja sie karty, media pod nimi sie przenikaja
    12. MALA LISTA       .list-dd: klikniecie w .list-dd__toggle otwiera wiersz (is-open)
+   16. HERO GASNIE      .media-hero: media gasna, gdy tytul minie srodek ekranu
 
    Kazda czesc dziala tylko, gdy znajdzie swoje elementy.
    W <head> strony zostaje maly skrypt ustawiajacy kolor na starcie. */
@@ -1080,4 +1081,30 @@ document.addEventListener('DOMContentLoaded', () => runPart('glosarium', () => {
   input.addEventListener('keydown', (event) => { if (event.key === 'Escape') { event.preventDefault(); clear(); } });
   reset?.addEventListener('click', clear);
   if (reset) reset.hidden = !input.value; // na starcie ukryty (Webflow gubi pusty atrybut hidden)
+}));
+
+/* =================== 16. HERO: media gasna przy przewijaniu (.media-hero) =================== */
+// Film/zdjecie w hero (.media-hero__media) stoi w miejscu, a nastepna sekcja wjezdza na nie.
+// Media zaczynaja gasnac, gdy gora tytulu (.media-hero__title) dojdzie do srodka ekranu,
+// i znikaja calkiem, gdy tytul wyjedzie gora ekranu. Przy "ogranicz ruch" nie dziala.
+document.addEventListener('DOMContentLoaded', () => runPart('hero gasnie', () => {
+  const heroes = document.querySelectorAll('.media-hero');
+  if (!heroes.length || !window.gsap || !window.ScrollTrigger) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* >>> TU ZMIENIASZ MOMENTY <<< (pierwsze slowo: tytul, drugie: ekran) */
+  const START = 'top center'; // gora tytulu na srodku ekranu
+  const END = 'bottom top';   // dol tytulu na gorze ekranu
+
+  heroes.forEach((hero) => {
+    const media = hero.querySelector('.media-hero__media');
+    const title = hero.querySelector('.media-hero__title');
+    if (!media || !title) return;
+    gsap.fromTo(media, { opacity: 1 }, {
+      opacity: 0,
+      ease: 'none',
+      scrollTrigger: { trigger: title, start: START, end: END, scrub: true, invalidateOnRefresh: true },
+    });
+  });
 }));
