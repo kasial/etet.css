@@ -14,7 +14,7 @@
    11. DUZA LISTA       .case-list: przewijaja sie karty, media pod nimi sie przenikaja
    12. MALA LISTA       .list-dd: klikniecie w .list-dd__toggle otwiera wiersz (is-open)
    16. HERO GASNIE      .media-hero: media gasna, gdy tytul minie srodek ekranu
-   17. ODSLANIANIE MEDIOW  [data-animate="reveal"]: pole media rozszerza sie przy przewijaniu
+   17. ODSLANIANIE MEDIOW  [data-animate="reveal"]: pole media rosnie od 0.8 przy przewijaniu
 
    Kazda czesc dziala tylko, gdy znajdzie swoje elementy.
    W <head> strony zostaje maly skrypt ustawiajacy kolor na starcie. */
@@ -1111,34 +1111,26 @@ document.addEventListener('DOMContentLoaded', () => runPart('hero gasnie', () =>
 }));
 
 /* =================== 17. ODSLANIANIE MEDIOW [data-animate="reveal"] =================== */
-// Pole media (FIGURE.MEDIA-FILL.RATIO z ANIMATION = reveal) wjezdza na ekran wezsze
-// i rozszerza sie do pelnej szerokosci, a zdjecie/film w srodku lekko sie oddala.
-// Ruch idzie razem z przewijaniem (w obie strony). Przy "ogranicz ruch" nie dziala.
+// Pole media (FIGURE.MEDIA-FILL.RATIO z ANIMATION = reveal) wjezdza na ekran pomniejszone
+// i rosnie do pelnej wielkosci, gdy przewijasz. Pelna wielkosc osiaga, gdy dol pola
+// dojdzie do dolu ekranu. Ruch idzie razem z przewijaniem (w obie strony).
+// Przy "ogranicz ruch" nie dziala.
 document.addEventListener('DOMContentLoaded', () => runPart('odslanianie mediow', () => {
   const figures = document.querySelectorAll('[data-animate="reveal"]');
   if (!figures.length || !window.gsap || !window.ScrollTrigger) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   gsap.registerPlugin(ScrollTrigger);
 
-  /* >>> TU ZMIENIASZ RUCH <<< */
-  const SIDE = 8;              // o ile % z kazdej strony pole jest wezsze na starcie
-  const SCALE = 1.2;           // powiekszenie zdjecia/filmu na starcie (1 = bez)
-  const START = 'top bottom';  // gora pola wchodzi od dolu ekranu
-  const END = 'top 20%';       // gora pola na 20% wysokosci ekranu: koniec ruchu
+  /* >>> TU ZMIENIASZ RUCH <<< (pierwsze slowo: pole, drugie: ekran) */
+  const SCALE = 0.8;              // wielkosc na starcie (1 = pelna)
+  const START = 'top bottom';     // gora pola wchodzi od dolu ekranu
+  const END = 'bottom bottom';    // dol pola na dole ekranu: pelna wielkosc
 
   figures.forEach((figure) => {
-    const radius = getComputedStyle(figure).borderRadius || '0px';
-    const media = [...figure.querySelectorAll('img, mux-player, video')];
-    const scroll = { trigger: figure, start: START, end: END, scrub: true, invalidateOnRefresh: true };
-
-    gsap.fromTo(figure,
-      { clipPath: `inset(0% ${SIDE}% round ${radius})` },
-      { clipPath: `inset(0% 0% round ${radius})`, ease: 'none', scrollTrigger: scroll });
-
-    if (media.length) {
-      gsap.fromTo(media,
-        { scale: SCALE, transformOrigin: '50% 50%' },
-        { scale: 1, ease: 'none', scrollTrigger: { ...scroll } });
-    }
+    gsap.fromTo(figure, { scale: SCALE }, {
+      scale: 1,
+      ease: 'none',
+      scrollTrigger: { trigger: figure, start: START, end: END, scrub: true, invalidateOnRefresh: true },
+    });
   });
 }));
