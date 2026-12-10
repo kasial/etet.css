@@ -8,7 +8,7 @@
    5. DYMEK KURSORA     data-c
    6. PRZESUWANIE       .js-slides: lapiesz i przesuwasz w poziomie
    7. PLYNNE PRZEWIJANIE  Lenis, tylko gdy strona laduje biblioteke lenis przed site.js
-   8. WOLNIEJSZE TLO     .media-hero-exp: pierwsze dziecko przewija sie wolniej
+   8. WOLNIEJSZE TLO     .media-hero-exp i [data-animate="parallax"]: tlo przewija sie wolniej
    9. GALERIA PIONOWA   .gallery-vertical: filmy przenikaja sie razem z tekstami
    10. ROZWIJANE WIERSZE li z przyciskiem (.icon-toggle-v2) i trescia .h-0 pod nim
    11. DUZA LISTA       .case-list: przewijaja sie karty, media pod nimi sie przenikaja
@@ -664,26 +664,35 @@ document.addEventListener('DOMContentLoaded', () => runPart('lenis', () => {
   }
 }));
 
-/* =================== 8. WOLNIEJSZE TLO (.media-hero-exp) =================== */
-// Pierwsze dziecko sekcji (tlo) przewija sie wolniej niz reszta. Rozmiary i uklad
+/* =================== 8. WOLNIEJSZE TLO (.media-hero-exp, [data-animate="parallax"]) =================== */
+// Pierwsze dziecko sekcji .media-hero-exp (tlo) albo element z data-animate="parallax"
+// przewija sie wolniej niz reszta. Rozmiary i uklad
 // zostaja bez zmian: na starcie tlo stoi tam, gdzie zwykle, przesuwa sie dopiero
 // przy przewijaniu. Przy "ogranicz ruch" w systemie nie dziala.
 document.addEventListener('DOMContentLoaded', () => runPart('wolniejsze tlo', () => {
   const sections = document.querySelectorAll('.media-hero-exp');
-  if (!sections.length || !window.gsap || !window.ScrollTrigger) return;
+  const parallaxMedia = document.querySelectorAll('[data-animate="parallax"]');
+  if ((!sections.length && !parallaxMedia.length) || !window.gsap || !window.ScrollTrigger) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   gsap.registerPlugin(ScrollTrigger);
 
   /* >>> TU ZMIENIASZ SILE EFEKTU <<< */
   const SLOWER = 0.25; // 0 = bez efektu, 0.25 = tlo jedzie o 1/4 wolniej, 0.5 = o polowe
 
+  // para: sekcja (wyznacza moment i dlugosc ruchu) + tlo (to, co jedzie wolniej)
+  const pairs = [];
   sections.forEach((section) => {
     const first = section.firstElementChild;
     if (!first) return;
     // div bez wlasnej wysokosci: ruszamy jego zawartosc (inaczej tlo by zniklo)
     const background = first.offsetHeight ? first : first.firstElementChild;
-    if (!background) return;
+    if (background) pairs.push([section, background]);
+  });
+  // ten sam efekt w dowolnej sekcji: pole media z ANIMATION = parallax
+  // (np. FIGURE.MEDIA-FILL.ABSOLUTE w MEDIA BIG PARALLAX); sekcja = najblizsza <section>
+  parallaxMedia.forEach((media) => pairs.push([media.closest('section') || media.parentElement, media]));
 
+  pairs.forEach(([section, background]) => {
     gsap.fromTo(background, { y: 0 }, {
       y: () => section.offsetHeight * SLOWER,
       ease: 'none',
