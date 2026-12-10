@@ -1207,9 +1207,11 @@ document.addEventListener('DOMContentLoaded', () => runPart('wynurzanie', () => 
 // daleko od ekranu oddaja swoj playback-id (trzymamy go w data-lazy-playback-id),
 // a dostaja go z powrotem, gdy zblizaja sie do ekranu. Poza ekranem film staje,
 // po powrocie gra dalej. Film w schowanym miejscu (aria-hidden="true", np. zamkniete
-// menu) liczy sie jako niewidoczny: laduje sie i gra dopiero po otwarciu.
+// menu, czyli kazdy <aside> na starcie) liczy sie jako niewidoczny: laduje sie
+// i gra dopiero po otwarciu.
 // Filmy w .gallery-vertical tylko sie dociagaja: granie i pauze ustawia tam czesc 9.
-// Dziala od razu (bez czekania na DOMContentLoaded), zeby zatrzymac pobieranie jak najwczesniej.
+// Zabieranie playback-id dziala od razu (zeby zatrzymac pobieranie jak najwczesniej),
+// obserwowanie po DOMContentLoaded (wtedy menu ma juz swoje aria-hidden).
 runPart('filmy mux przy ekranie', () => {
   const players = [...document.querySelectorAll('mux-player[playback-id]')];
   if (!players.length || !('IntersectionObserver' in window)) return;
@@ -1227,7 +1229,8 @@ runPart('filmy mux przy ekranie', () => {
   const inRange = new Map(); // player -> czy blisko ekranu (wg obserwatora)
 
   players.forEach((player) => {
-    if (near(player) && !hidden(player)) return; // widoczny na starcie: laduje sie normalnie
+    // widoczny na starcie laduje sie normalnie; <aside> (menu) jest na starcie zamkniety
+    if (near(player) && !hidden(player) && !player.closest('aside')) return;
     player.setAttribute('data-lazy-playback-id', player.getAttribute('playback-id'));
     player.removeAttribute('playback-id');
   });
@@ -1246,14 +1249,18 @@ runPart('filmy mux przy ekranie', () => {
     }
   }
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(({ target, isIntersecting }) => { inRange.set(target, isIntersecting); update(target); });
-  }, { rootMargin: AHEAD });
-  players.forEach((player) => observer.observe(player));
+  const watch = () => runPart('filmy mux przy ekranie: obserwacja', () => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => { inRange.set(target, isIntersecting); update(target); });
+    }, { rootMargin: AHEAD });
+    players.forEach((player) => observer.observe(player));
 
-  // schowane miejsca (menu): po zmianie aria-hidden sprawdz ich filmy jeszcze raz
-  const boxes = new Set(players.map((p) => p.closest('[aria-hidden]')).filter(Boolean));
-  boxes.forEach((box) => new MutationObserver(() => {
-    players.filter((p) => box.contains(p)).forEach(update);
-  }).observe(box, { attributes: true, attributeFilter: ['aria-hidden'] }));
+    // schowane miejsca (menu): po zmianie aria-hidden sprawdz ich filmy jeszcze raz
+    const boxes = new Set(players.map((p) => p.closest('[aria-hidden], aside')).filter(Boolean));
+    boxes.forEach((box) => new MutationObserver(() => {
+      players.filter((p) => box.contains(p)).forEach(update);
+    }).observe(box, { attributes: true, attributeFilter: ['aria-hidden'] }));
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
+  else watch();
 });
