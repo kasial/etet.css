@@ -1079,4 +1079,5 @@ document.addEventListener('DOMContentLoaded', () => runPart('glosarium', () => {
   input.addEventListener('input', filter);
   input.addEventListener('keydown', (event) => { if (event.key === 'Escape') { event.preventDefault(); clear(); } });
   reset?.addEventListener('click', clear);
+  if (reset) reset.hidden = !input.value; // na starcie ukryty (Webflow gubi pusty atrybut hidden)
 }));
