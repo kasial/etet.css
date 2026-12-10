@@ -1827,6 +1827,7 @@ video {
   --theme-text-70: color-mix(in srgb, var(--theme-text) 70%, transparent);
   --theme-text-60: color-mix(in srgb, var(--theme-text) 60%, transparent);
   --theme-text-15: color-mix(in srgb, var(--theme-text) 15%, transparent);
+  --theme-text-10: color-mix(in srgb, var(--theme-text) 10%, transparent);
   --normal: 400;
   --light:300;
   --medium: 500;
@@ -4505,28 +4506,45 @@ p.text-light { opacity: 0.6; }
 /* media-layer: warstwa galerii pionowej (item COLS/FIT) kryje cale tlo, zeby nizsze warstwy nie przeswitywaly obok mniejszego pola */
 .media-layer { background: var(--theme-background); }
 
-/* dookola zdrowia: przyciski filtrow nad lista */
-.dz-filters { display: flex; flex-wrap: wrap; gap: .8rem; }
+/* =================== DOOKOLA ZDROWIA i GLOSARIUM ===================
+   Wszystkie style filtrow i wyszukiwarki w jednym miejscu (wczesniej czesc byla w embedach stron). */
+
+/* przyciski filtrow: Wszystkie | Profilaktyka ... | ... (zaznaczony = odwrocone kolory) */
+.dz-filters { display: flex; flex-wrap: wrap; gap: 0; }
 .dz-filter {
- /* border: 1px solid currentColor;
-  border-radius: 10rem;
-  padding: .8rem 1.6rem;
+  display: inline-block;
+  margin-left: -0.4rem;
+  padding: 1rem 1.5rem;
+  border: 0;
+  border-radius: 0;
   background: transparent;
-  color: inherit; */
+  color: inherit;
   font: inherit;
+  line-height: 1;
   text-decoration: none;
   cursor: pointer;
 }
-.dz-filter[aria-pressed="true"] { /* background: var(--theme-text, #000); border-color: var(--theme-text, #000); color: var(--theme-background, #fff);*/ }
+.dz-filter:not(:last-child) { padding-right: 0; }
+.dz-filter:not(:last-child)::after { content: "|"; padding-left: 1.3rem; }
+.dz-filter[aria-pressed="true"] { background: var(--theme-text, #000); color: var(--theme-background, #fff); }
+.dz-filter[aria-pressed="true"]::after { color: var(--theme-text, #000); }
 
 /* glosarium: pole wyszukiwania nad lista */
 .gl-search {
   width: 100%;
-  margin-bottom: 2.4rem;
-  padding: 1.2rem 2rem;
- /*  border: 1px solid currentColor;
-  border-radius: 10rem; */
+  margin: 0;
+  padding: 1.2rem 2rem 1.2rem 0;
   background: transparent;
   color: inherit;
   font: inherit;
 }
+/* lista CMS z wierszami li.border-t: pierwszy wiersz bez gornej linii (kazde li siedzi we wlasnym .w-dyn-item,
+   dlatego li:first-of-type lapalo wszystkie wiersze) */
+.w-dyn-item:first-child > li.border-t { border-top-width: 0; }
+
+/* klasy pomocnicze */
+.border-theme-10 { border-color: var(--theme-text-10); }
+.py-1 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-10 { padding-top: 1rem; padding-bottom: 1rem; }
+.pr-1 { padding-right: 1rem; }
+.leanding-1 { line-height: 1; }
