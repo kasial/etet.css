@@ -83,3 +83,18 @@ html.wf-design-mode:has(.site-background[data-background-color="green"]) { --the
 html.wf-design-mode:has(.site-background[data-background-color="red"]) { --theme-background: var(--red); }
 html.wf-design-mode:has(.site-background[data-background-color="orange"]) { --theme-background: var(--orange); }
 html.wf-design-mode:has(.site-background[data-background-color="yellow"]) { --theme-background: var(--yellow); }
+
+/* TYLKO W DESIGNERZE: kazda sekcja z BACKGROUND-COLOR pokazuje swoj kolor i dobrany tekst
+   (na stronie sekcje nie maja tla - kolor zmienia skrypt na .site-background podczas przewijania). */
+html.wf-design-mode [data-background-color]:not(.site-background):not([data-background-color=""]) {
+  background-color: var(--bg-preview);
+  --theme-background: var(--bg-preview);
+  color: var(--theme-text);
+}
+html.wf-design-mode [data-background-color="white"]:not(.site-background) { --bg-preview: var(--white, #fff); --theme-text: var(--black, #000); }
+html.wf-design-mode [data-background-color="yellow"]:not(.site-background) { --bg-preview: var(--yellow); --theme-text: var(--black, #000); }
+html.wf-design-mode [data-background-color="black"]:not(.site-background) { --bg-preview: var(--black, #000); --theme-text: var(--white, #fff); }
+html.wf-design-mode [data-background-color="blue"]:not(.site-background) { --bg-preview: var(--blue); --theme-text: var(--white, #fff); }
+html.wf-design-mode [data-background-color="green"]:not(.site-background) { --bg-preview: var(--green); --theme-text: var(--white, #fff); }
+html.wf-design-mode [data-background-color="red"]:not(.site-background) { --bg-preview: var(--red); --theme-text: var(--white, #fff); }
+html.wf-design-mode [data-background-color="orange"]:not(.site-background) { --bg-preview: var(--orange); --theme-text: var(--white, #fff); }
