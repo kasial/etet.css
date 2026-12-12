@@ -17,6 +17,7 @@
    17. ODSLANIANIE MEDIOW  [data-animate="reveal"]: pole media rosnie od 0.8 przy przewijaniu
    18. WYNURZANIE       [data-animate="rise"]: element wjezdza od dolu i nabiera widocznosci
    19. FILMY MUX        mux-player laduje sie i gra dopiero przy ekranie
+   20. MOZAIKA WJEZDZA  .mosaic__grid: kafelki wjezdzaja od dolu i nabieraja widocznosci
 
    Kazda czesc dziala tylko, gdy znajdzie swoje elementy.
    W <head> strony zostaje maly skrypt ustawiajacy kolor na starcie. */
@@ -1227,6 +1228,39 @@ document.addEventListener('DOMContentLoaded', () => runPart('wynurzanie', () => 
         invalidateOnRefresh: true,
       },
     });
+  });
+}));
+
+/* =================== 20. MOZAIKA WJEZDZA .mosaic =================== */
+// Media w mozaice wjezdzaja lekko od dolu i nabieraja widocznosci jedno po drugim,
+// gdy mozaika wejdzie na ekran (raz). Przy "ogranicz ruch" nie dziala.
+document.addEventListener('DOMContentLoaded', () => runPart('mozaika wjezdza', () => {
+  const grids = [...document.querySelectorAll('.mosaic__grid')];
+  if (!grids.length || !window.gsap || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  /* >>> TU ZMIENIASZ RUCH <<< */
+  const DROP = 3;        // o ile rem nizej na starcie
+  const DURATION = 1;    // czas jednego kafelka (s)
+  const STAGGER = 0.08;  // opoznienie miedzy kafelkami (s)
+  const START = 0.4;     // ile mozaiki musi byc na ekranie, zeby ruszyla (0.4 = 40%)
+
+  const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+
+  grids.forEach((grid) => {
+    // na telefonie czesc kafelkow jest ukryta (display: none): ruszamy tylko widoczne
+    const tiles = () => [...grid.children].filter((el) => el.offsetParent !== null);
+    gsap.set([...grid.children], { opacity: 0, y: DROP * rem() });
+    const watcher = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      watcher.disconnect();
+      const visible = tiles();
+      gsap.set([...grid.children].filter((el) => !visible.includes(el)), { opacity: 1, y: 0 });
+      gsap.to(visible, {
+        opacity: 1, y: 0, duration: DURATION, ease: 'power3.out', stagger: STAGGER, clearProps: 'transform',
+      });
+    }, { threshold: START });
+    watcher.observe(grid);
   });
 }));
 
