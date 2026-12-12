@@ -2980,6 +2980,9 @@ textarea {
   .max-s\:hide-3rd > :nth-child(3) {
     display: none;
   }
+  .max-s\:hide-p p {
+    display: none;
+  }
   .max-s\:flex {
     display: flex;
   }
