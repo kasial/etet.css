@@ -1240,9 +1240,9 @@ document.addEventListener('DOMContentLoaded', () => runPart('mozaika wjezdza', (
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   /* >>> TU ZMIENIASZ RUCH <<< */
-  const DROP = 3;        // o ile rem nizej na starcie
+  const DROP = 8;        // o ile rem nizej na starcie
   const DURATION = 1;    // czas jednego kafelka (s)
-  const STAGGER = 0.08;  // opoznienie miedzy kafelkami (s)
+  const STAGGER = 0.03;  // opoznienie miedzy kafelkami (s); duze daje efekt "z lewej"
   const START = 0.4;     // ile mozaiki musi byc na ekranie, zeby ruszyla (0.4 = 40%)
 
   const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
