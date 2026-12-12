@@ -1022,8 +1022,9 @@ document.addEventListener('DOMContentLoaded', () => runPart('twarde spacje', () 
 
 /* =================== 14. DOOKOLA ZDROWIA: wspolna lista i filtry =================== */
 // Strona ma przyciski .dz-filter i kilka list CMS w jednym .article-list. Skrypt zbiera
-// kafelki do pierwszej listy, uklada od najnowszych i filtruje po kategorii widocznej
-// w kafelku: LABEL to nazwy kategorii po przecinku, takie jak data-filter przyciskow.
+// kafelki do pierwszej listy, uklada od najnowszych i filtruje po kategoriach wpisu.
+// Przyciski .dz-filter pochodza z kolekcji Kategorie (data-filter = nazwa), a kategorie wpisu
+// z ukrytej listy [data-article-categories] w kafelku (elementy [data-category]).
 document.addEventListener('DOMContentLoaded', () => runPart('wspolna lista', () => {
   const buttons = [...document.querySelectorAll('.dz-filter')];
   const list = document.querySelector('.article-list');
@@ -1042,23 +1043,45 @@ document.addEventListener('DOMContentLoaded', () => runPart('wspolna lista', () 
     return month < 0 ? Date.parse(text) || 0 : new Date(+parts[3], month, +parts[2]).getTime();
   };
 
-  const items = [...list.querySelectorAll('.w-dyn-item')].sort((a, b) => time(b) - time(a));
+  // tylko kafelki: pomijamy elementy zagniezdzonych list (ukryte kategorie w kafelku)
+  const items = [...list.querySelectorAll('.w-dyn-item')].filter((el) => !el.parentElement.closest('.w-dyn-item')).sort((a, b) => time(b) - time(a));
   items.forEach((item) => target.appendChild(item));
   list.querySelectorAll('.w-dyn-list').forEach((wrapper) => {
     if (!wrapper.contains(target)) wrapper.style.display = 'none';
     else wrapper.querySelector('.w-dyn-empty')?.remove();
   });
 
+  // kategorie kafelka: z ukrytej listy [data-article-categories] (pole Kategorie wpisu w CMS),
+  // a gdy jej nie ma, z etykiety kafelka (nazwy po przecinku)
+  const categoriesOf = (item) => {
+    const listed = [...item.querySelectorAll('[data-category]')].map((node) => clean(node.textContent));
+    if (listed.length) return listed.filter(Boolean);
+    const label = clean(item.querySelector('.article-list-item .body-large')?.textContent || '');
+    return label.split(',').map((name) => name.trim()).filter(Boolean);
+  };
+  const itemCategories = new Map(items.map((item) => [item, categoriesOf(item)]));
+
+  // przycisk kategorii, do ktorej nie nalezy zaden wpis, jest ukryty; ostatni widoczny nie ma kreski
+  const hideEmpty = () => {
+    buttons.forEach((button) => {
+      const filter = button.dataset.filter;
+      const used = filter === '*' || items.some((item) => itemCategories.get(item).includes(clean(filter)));
+      button.hidden = !used;
+      button.style.display = used ? '' : 'none';
+    });
+    buttons.forEach((button) => button.classList.remove('dz-last'));
+    buttons.filter((button) => !button.hidden).pop()?.classList.add('dz-last');
+  };
+
   const show = (filter) => {
     const wanted = clean(filter);
     items.forEach((item) => {
-      const label = clean(item.querySelector('.article-list-item .body-large')?.textContent || '');
-      const names = label.split(',').map((name) => name.trim());
-      item.style.display = filter === '*' || names.includes(wanted) ? '' : 'none';
+      item.style.display = filter === '*' || itemCategories.get(item).includes(wanted) ? '' : 'none';
     });
     buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
     window.ScrollTrigger?.refresh();
   };
+  hideEmpty();
 
   buttons.forEach((button) => button.addEventListener('click', (event) => { event.preventDefault(); show(button.dataset.filter); }));
 }));

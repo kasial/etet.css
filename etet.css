@@ -4524,8 +4524,13 @@ p.text-light { opacity: 0.6; }
   text-decoration: none;
   cursor: pointer;
 }
-.dz-filter:not(:last-child) { padding-right: 0; }
-.dz-filter:not(:last-child)::after { content: "|"; padding-left: 1.3rem; }
+/* przyciski z listy CMS (kolekcja Kategorie) leza kazdy w osobnym .w-dyn-item: elementy listy
+   maja nie psuc ukladu, a kreska | jest za kazdym przyciskiem poza ostatnim widocznym (.dz-last) */
+.dz-filters .w-dyn-list, .dz-filters .w-dyn-items, .dz-filters .w-dyn-item { display: contents; }
+.dz-filter { padding-right: 0; }
+.dz-filter::after { content: "|"; padding-left: 1.3rem; }
+.dz-filter.dz-last { padding-right: 1.5rem; }
+.dz-filter.dz-last::after { content: none; }
 .dz-filter[aria-pressed="true"] { background: var(--theme-text, #000); color: var(--theme-background, #fff); }
 .dz-filter[aria-pressed="true"]::after { color: var(--theme-text, #000); }
 
