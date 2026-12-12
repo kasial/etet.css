@@ -1250,7 +1250,7 @@ document.addEventListener('DOMContentLoaded', () => runPart('mozaika wjezdza', (
   /* >>> TU ZMIENIASZ RUCH <<< */
   const DROP = 5;        // o ile rem nizej na starcie (tak samo jak w czesci 18)
   const DURATION = 1.1;  // czas jednego kafelka (s)
-  const STAGGER = 0.04;  // opoznienie miedzy kafelkami (s); duze daje efekt "z lewej"
+  const STAGGER = 0.04;  // opoznienie miedzy kafelkami (s), w losowej kolejnosci (kolejnosc z kodu dawala fale od lewej)
   const START = 0.9;     // ile mozaiki musi byc na ekranie, zeby ruszyla (0.9 = prawie stoi)
 
   const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
@@ -1265,7 +1265,7 @@ document.addEventListener('DOMContentLoaded', () => runPart('mozaika wjezdza', (
       const visible = all.filter((el) => el.offsetParent !== null);
       gsap.set(all.filter((el) => !visible.includes(el)), { opacity: 1, y: 0 });
       gsap.to(visible, {
-        opacity: 1, y: 0, duration: DURATION, ease: 'power3.out', stagger: STAGGER, clearProps: 'transform',
+        opacity: 1, y: 0, duration: DURATION, ease: 'power3.out', stagger: { each: STAGGER, from: 'random' }, clearProps: 'transform',
       });
     }, { threshold: START });
     watcher.observe(grid);
