@@ -4526,7 +4526,9 @@ p.text-light { opacity: 0.6; }
 }
 /* przyciski z listy CMS (kolekcja Kategorie) leza kazdy w osobnym .w-dyn-item: elementy listy
    maja nie psuc ukladu, a kreska | jest za kazdym przyciskiem poza ostatnim widocznym (.dz-last) */
-.dz-filters .w-dyn-list, .dz-filters .w-dyn-items, .dz-filters .w-dyn-item { display: contents; }
+.dz-filters { align-items: center; }
+.dz-filters .w-dyn-list, .dz-filters .w-dyn-items, .dz-filters .w-dyn-item { display: contents !important; }
+.dz-filters .w-dyn-empty { display: none; }
 .dz-filter { padding-right: 0; }
 .dz-filter::after { content: "|"; padding-left: 1.3rem; }
 .dz-filter.dz-last { padding-right: 1.5rem; }
