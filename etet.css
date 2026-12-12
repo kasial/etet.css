@@ -2987,6 +2987,7 @@ textarea {
     row-gap: 0;
   }
   .max-s\:slide {
+    flex: none !important;
     display: grid;
     align-content: center;
     height: 100vh;
