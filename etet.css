@@ -4153,9 +4153,9 @@ p.text-light { opacity: 0.6; }
   .panel [role="listitem"] h3 { font-size: clamp(15px, 2rem, 24px); }
 }
 
-/* telefon: pusta kolumna na media (bez zdjecia/filmu/svg) nie zajmuje miejsca, tekst sie wysrodkowuje */
+/* telefon: druga kolumna (media) w panelu jest niewidoczna, tekst sie wysrodkowuje */
 @media (max-width: 649px) {
-  .panel > .site-grid > .col-span-6:not(:first-child):not(:has(img, video, mux-player, svg, iframe)) { display: none; }
+  .panel > .site-grid > .col-span-6:not(:first-child) { display: none; }
 }
 
 /* duze ekrany, tylko w sekcjach tekst + media (nie mozaika, nie karty):
