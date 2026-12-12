@@ -2983,6 +2983,9 @@ textarea {
   .max-s\:hide-p p {
     display: none;
   }
+  .max-s\:gap-y-0 {
+    row-gap: 0;
+  }
   .max-s\:slide {
     display: grid;
     align-content: center;
