@@ -17,7 +17,7 @@
    17. ODSLANIANIE MEDIOW  [data-animate="reveal"]: pole media rosnie od 0.8 przy przewijaniu
    18. WYNURZANIE       [data-animate="rise"]: element wjezdza od dolu i nabiera widocznosci
    19. FILMY MUX        mux-player laduje sie i gra dopiero przy ekranie
-   20. MOZAIKA WJEZDZA  .mosaic__grid: kafelki podjezdzaja do gory jak w Misji 50/30 (czesc 18)
+   20. MOZAIKA WJEZDZA  .mosaic__grid: kafelki podjezdzaja do gory jak w Misji 50/30, swoim czasem
 
    Kazda czesc dziala tylko, gdy znajdzie swoje elementy.
    W <head> strony zostaje maly skrypt ustawiajacy kolor na starcie. */
@@ -491,7 +491,6 @@ document.addEventListener('DOMContentLoaded', () => runPart('przesuwanie', () =>
 function panelSlides(lenis, panels) {
   /* >>> TU ZMIENIASZ ZMIANE SLAJDU <<< */
   const DURATION = 0.9;    // czas przejscia w sekundach
-  const MOSAIC_DURATION = 1.8; // przejazd NA mozaike jest wolniejszy, zeby bylo widac wjazd kafelkow
   const QUIET = 180;       // ms ciszy, po ktorych ruch na myszce/gladziku liczy sie jako nowy
   const START = 4;         // ile ruchu (px) wystarczy, zeby zmienic slajd
   const SWIPE = 40;        // minimalny ruch palcem w px
@@ -535,12 +534,9 @@ function panelSlides(lenis, panels) {
       : [...list].reverse().find((y) => y < here - 4);
     if (target === undefined) return;
     busy = true;
-    const toMosaic = panels().some((p) => p.classList.contains('mosaic')
-      && Math.abs(Math.round(p.getBoundingClientRect().top + window.scrollY) - target) < 4);
-    const duration = toMosaic ? MOSAIC_DURATION : DURATION;
     const done = () => { busy = false; clearTimeout(timer); };
-    timer = setTimeout(done, duration * 1000 + 300); // zabezpieczenie
-    lenis.scrollTo(target, { duration, easing: ease, lock: true, force: true, onComplete: done });
+    timer = setTimeout(done, DURATION * 1000 + 300); // zabezpieczenie
+    lenis.scrollTo(target, { duration: DURATION, easing: ease, lock: true, force: true, onComplete: done });
   }
 
   // otwarte menu i pola formularza przewijaja sie po swojemu
@@ -1243,38 +1239,32 @@ document.addEventListener('DOMContentLoaded', () => runPart('wynurzanie', () => 
 }));
 
 /* =================== 20. MOZAIKA WJEZDZA .mosaic =================== */
-// Ruch jak w Misji 50/30 (czesc 18): media podjezdzaja lekko do gory i nabieraja widocznosci
-// razem z przewijaniem (w trybie slajdow: razem z przejazdem do mozaiki). Kazdy kafelek zaczyna,
-// gdy jego gora wejdzie od dolu na ekran, i konczy najpozniej, gdy mozaika stoi na ekranie.
-// Kafelki wyzej w siatce ruszaja wiec wczesniej niz te nizej. Przy "ogranicz ruch" nie dziala.
+// Ruch jak w Misji 50/30 (czesc 18): media podjezdzaja lekko do gory i nabieraja widocznosci.
+// Idzie swoim czasem (nie zalezy od szybkosci przejazdu slajdu) i rusza, gdy mozaika zaczyna
+// wchodzic na ekran; raz. Wszystkie kafelki razem, bez fali. Przy "ogranicz ruch" nie dziala.
 document.addEventListener('DOMContentLoaded', () => runPart('mozaika wjezdza', () => {
   const grids = [...document.querySelectorAll('.mosaic__grid')];
-  if (!grids.length || !window.gsap || !window.ScrollTrigger) return;
+  if (!grids.length || !window.gsap || !('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  gsap.registerPlugin(ScrollTrigger);
 
   /* >>> TU ZMIENIASZ RUCH <<< */
-  const DROP = 5;      // o ile rem nizej na starcie (tak samo jak w czesci 18)
+  const DROP = 5;        // o ile rem nizej na starcie (tak samo jak w czesci 18)
+  const DURATION = 1.4;  // czas ruchu (s)
+  const START = 0.15;    // ile mozaiki musi byc na ekranie, zeby ruszyla (0.15 = poczatek wjazdu)
 
   const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-  const pageTop = (el) => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
 
   grids.forEach((grid) => {
-    const panel = grid.closest('.panel') || grid;
-    [...grid.children].forEach((tile) => {
-      gsap.fromTo(tile, { opacity: 0, y: () => DROP * rem() }, {
-        opacity: 1,
-        y: 0,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: tile,
-          start: () => pageTop(tile) - window.innerHeight,          // gora kafelka na dole ekranu
-          end: () => pageTop(panel),                                 // mozaika stoi na ekranie
-          scrub: true,
-          invalidateOnRefresh: true,
-        },
-      });
-    });
+    const all = [...grid.children];
+    gsap.set(all, { opacity: 0, y: DROP * rem() });
+    const watcher = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      watcher.disconnect();
+      const visible = all.filter((el) => el.offsetParent !== null); // na telefonie czesc ukryta
+      gsap.set(all.filter((el) => !visible.includes(el)), { opacity: 1, y: 0 });
+      gsap.to(visible, { opacity: 1, y: 0, duration: DURATION, ease: 'power2.out', clearProps: 'transform' });
+    }, { threshold: START });
+    watcher.observe(grid);
   });
 }));
 
