@@ -2969,6 +2969,17 @@ textarea {
   .max-s\:h-auto {
     height: auto;
   }
+  .max-s\:h-full-screen {
+    height: 100vh;
+    height: 100svh;
+    height: calc(var(--vh-c, 1svh) * 100);
+  }
+  .max-s\:items-center {
+    align-items: center;
+  }
+  .max-s\:hide-3rd > :nth-child(3) {
+    display: none;
+  }
   .max-s\:flex {
     display: flex;
   }
