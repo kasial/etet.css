@@ -17,7 +17,7 @@
    17. ODSLANIANIE MEDIOW  [data-animate="reveal"]: pole media rosnie od 0.8 przy przewijaniu
    18. WYNURZANIE       [data-animate="rise"]: element wjezdza od dolu i nabiera widocznosci
    19. FILMY MUX        mux-player laduje sie i gra dopiero przy ekranie
-   20. MOZAIKA WJEZDZA  .mosaic__grid: kafelki wjezdzaja od dolu i nabieraja widocznosci
+   20. MOZAIKA WJEZDZA  .mosaic__grid: kafelki wynurzaja sie jak w czesci 18 (od dolu, z opacity)
 
    Kazda czesc dziala tylko, gdy znajdzie swoje elementy.
    W <head> strony zostaje maly skrypt ustawiajacy kolor na starcie. */
@@ -1232,35 +1232,39 @@ document.addEventListener('DOMContentLoaded', () => runPart('wynurzanie', () => 
 }));
 
 /* =================== 20. MOZAIKA WJEZDZA .mosaic =================== */
-// Media w mozaice wjezdzaja lekko od dolu i nabieraja widocznosci jedno po drugim,
-// gdy mozaika wejdzie na ekran (raz). Przy "ogranicz ruch" nie dziala.
+// Ten sam ruch co czesc 18 (wynurzanie, np. punkty w Misji 50/30): kafelek jest nizej i
+// przezroczysty, a przewijanie podnosi go i wypelnia. Roznica: koniec ruchu jest najpozniej
+// wtedy, gdy mozaika stoi na ekranie, zeby kafelki nizej w siatce tez doszly do pelni.
+// Idzie razem z przewijaniem (w trybie slajdow: razem z przejazdem). Przy "ogranicz ruch" nie dziala.
 document.addEventListener('DOMContentLoaded', () => runPart('mozaika wjezdza', () => {
   const grids = [...document.querySelectorAll('.mosaic__grid')];
-  if (!grids.length || !window.gsap || !('IntersectionObserver' in window)) return;
+  if (!grids.length || !window.gsap || !window.ScrollTrigger) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
 
   /* >>> TU ZMIENIASZ RUCH <<< */
-  const DROP = 8;        // o ile rem nizej na starcie
-  const DURATION = 1;    // czas jednego kafelka (s)
-  const STAGGER = 0.03;  // opoznienie miedzy kafelkami (s); duze daje efekt "z lewej"
-  const START = 0.4;     // ile mozaiki musi byc na ekranie, zeby ruszyla (0.4 = 40%)
+  const DROP = 5;      // o ile rem nizej na starcie (tak samo jak w czesci 18)
+  const END = 0.5;     // na jakiej wysokosci ekranu koniec ruchu, najpozniej gdy mozaika stoi
 
   const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const pageTop = (el) => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
 
   grids.forEach((grid) => {
-    // na telefonie czesc kafelkow jest ukryta (display: none): ruszamy tylko widoczne
-    const tiles = () => [...grid.children].filter((el) => el.offsetParent !== null);
-    gsap.set([...grid.children], { opacity: 0, y: DROP * rem() });
-    const watcher = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      watcher.disconnect();
-      const visible = tiles();
-      gsap.set([...grid.children].filter((el) => !visible.includes(el)), { opacity: 1, y: 0 });
-      gsap.to(visible, {
-        opacity: 1, y: 0, duration: DURATION, ease: 'power3.out', stagger: STAGGER, clearProps: 'transform',
+    const panel = grid.closest('.panel') || grid;
+    [...grid.children].forEach((tile) => {
+      gsap.fromTo(tile, { opacity: 0, y: () => DROP * rem() }, {
+        opacity: 1,
+        y: 0,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: tile,
+          start: () => pageTop(tile) - window.innerHeight,
+          end: () => Math.min(pageTop(tile) - window.innerHeight * END, pageTop(panel)),
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
       });
-    }, { threshold: START });
-    watcher.observe(grid);
+    });
   });
 }));
 
