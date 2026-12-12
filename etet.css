@@ -2966,6 +2966,9 @@ textarea {
   }
 }
 @media (max-width: 649px) {
+  .max-s\:pt-100 {
+    padding-top: 10rem;
+  }
   .max-s\:flex {
     display: flex;
   }
@@ -4156,11 +4159,6 @@ p.text-light { opacity: 0.6; }
 /* telefon: druga kolumna (media) w panelu jest niewidoczna, tekst sie wysrodkowuje */
 @media (max-width: 649px) {
   .panel > .site-grid > .col-span-6:not(:first-child) { display: none; }
-}
-
-/* telefon: panel realizacji (site-max w-full) - tytul nie wchodzi pod naglowek strony */
-@media (max-width: 649px) {
-  .panel > .site-max.w-full { padding-top: 10rem; }
 }
 
 /* listy kolekcji z klasami flex: wylacz domyslne marginesy/paddingi kolumn Webflow (w-row / w-col) */
