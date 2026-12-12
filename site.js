@@ -491,6 +491,7 @@ document.addEventListener('DOMContentLoaded', () => runPart('przesuwanie', () =>
 function panelSlides(lenis, panels) {
   /* >>> TU ZMIENIASZ ZMIANE SLAJDU <<< */
   const DURATION = 0.9;    // czas przejscia w sekundach
+  const MOSAIC_DURATION = 1.8; // przejazd NA mozaike jest wolniejszy, zeby bylo widac wjazd kafelkow
   const QUIET = 180;       // ms ciszy, po ktorych ruch na myszce/gladziku liczy sie jako nowy
   const START = 4;         // ile ruchu (px) wystarczy, zeby zmienic slajd
   const SWIPE = 40;        // minimalny ruch palcem w px
@@ -534,9 +535,12 @@ function panelSlides(lenis, panels) {
       : [...list].reverse().find((y) => y < here - 4);
     if (target === undefined) return;
     busy = true;
+    const toMosaic = panels().some((p) => p.classList.contains('mosaic')
+      && Math.abs(Math.round(p.getBoundingClientRect().top + window.scrollY) - target) < 4);
+    const duration = toMosaic ? MOSAIC_DURATION : DURATION;
     const done = () => { busy = false; clearTimeout(timer); };
-    timer = setTimeout(done, DURATION * 1000 + 300); // zabezpieczenie
-    lenis.scrollTo(target, { duration: DURATION, easing: ease, lock: true, force: true, onComplete: done });
+    timer = setTimeout(done, duration * 1000 + 300); // zabezpieczenie
+    lenis.scrollTo(target, { duration, easing: ease, lock: true, force: true, onComplete: done });
   }
 
   // otwarte menu i pola formularza przewijaja sie po swojemu
