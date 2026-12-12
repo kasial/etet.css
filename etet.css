@@ -4536,11 +4536,6 @@ p.text-light { opacity: 0.6; }
 .dz-filter[aria-pressed="true"] { background: var(--theme-text, #000); color: var(--theme-background, #fff); }
 .dz-filter[aria-pressed="true"]::after { color: var(--theme-text, #000); }
 
-/* strona nigdy nizsza niz ekran + footer: gdy filtr zostawia 1 kafelek, footer nie odslania sie zbyt wczesnie.
-   Footer jest fixed w article, ktory ma padding-bottom = wysokosc footera (site.js, czesc 3),
-   dlatego content-box: min-height dotyczy tresci, a padding dochodzi osobno */
-main > article { box-sizing: content-box; min-height: 100vh; min-height: 100svh; }
-
 /* glosarium: pole wyszukiwania nad lista */
 .gl-search {
   width: 100%;
