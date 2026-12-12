@@ -2983,6 +2983,15 @@ textarea {
   .max-s\:hide-p p {
     display: none;
   }
+  .max-s\:slide {
+    display: grid;
+    align-content: center;
+    height: 100vh;
+    height: 100svh;
+  }
+  .max-s\:ratio-1 figure {
+    aspect-ratio: 1 / 1 !important;
+  }
   .max-s\:flex {
     display: flex;
   }
