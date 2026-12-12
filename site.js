@@ -514,9 +514,11 @@ function panelSlides(lenis, panels) {
       // panel wyraznie wyzszy niz ekran (dlugi tekst na telefonie) przechodzi sie po ekranie.
       // Mozaika ma zawsze jeden ekran (100vh), wiec jeden przystanek.
       if (panel.classList.contains('mosaic') || panel.offsetHeight <= view * 1.2) return;
-      const end = top + panel.offsetHeight - view;
-      for (let y = top + view; y < end; y += view) list.push(Math.round(y));
-      list.push(Math.round(end));
+      // krok = wysokosc panelu / liczba ekranow, a nie window.innerHeight: na iPhonie
+      // innerHeight zmienia sie z paskiem Safari i slajdy (100svh) by sie rozjezdzaly
+      const count = Math.max(2, Math.round(panel.offsetHeight / view));
+      const step = panel.offsetHeight / count;
+      for (let i = 1; i < count; i++) list.push(Math.round(top + i * step));
     });
     list.push(Math.round(lenis.limit));
     return list.map((y) => Math.min(y, Math.round(lenis.limit))).sort((a, b) => a - b);
