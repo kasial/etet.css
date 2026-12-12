@@ -2991,7 +2991,7 @@ textarea {
     display: grid;
     align-content: center;
     height: 100vh;
-    height: 100svh;
+    height: 100lvh;
   }
   .max-s\:ratio-1 figure {
     aspect-ratio: 1 / 1 !important;
