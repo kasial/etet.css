@@ -1079,6 +1079,9 @@ document.addEventListener('DOMContentLoaded', () => runPart('wspolna lista', () 
       item.style.display = filter === '*' || itemCategories.get(item).includes(wanted) ? '' : 'none';
     });
     buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
+    // dolna linia karty jest w CSS tylko przy ostatniej; po filtrze ostatnia widoczna dostaje klase
+    items.forEach((item) => item.classList.remove('dz-last-item'));
+    items.filter((item) => item.style.display !== 'none').pop()?.classList.add('dz-last-item');
     window.ScrollTrigger?.refresh();
   };
   hideEmpty();

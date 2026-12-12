@@ -3896,6 +3896,11 @@ textarea {
   display: none;
 }
 
+/* po filtrowaniu (site.js, czesc 14) ostatnia widoczna karta tez ma dolna linie */
+.article-list .w-dyn-item.dz-last-item > .article-list-item > a > hr:last-of-type {
+  display: block;
+}
+
 @media (min-width: 650px) {
   .storytelling__title.h3 {
     max-width: 127.5rem;
