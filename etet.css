@@ -4158,6 +4158,11 @@ p.text-light { opacity: 0.6; }
   .panel > .site-grid > .col-span-6:not(:first-child) { display: none; }
 }
 
+/* telefon: panel realizacji (site-max w-full) - tytul nie wchodzi pod naglowek strony */
+@media (max-width: 649px) {
+  .panel > .site-max.w-full { padding-top: 10rem; }
+}
+
 /* duze ekrany, tylko w sekcjach tekst + media (nie mozaika, nie karty):
    media na prawej polowie, pelna wysokosc sekcji */
 @media (min-width: 1440px) {
