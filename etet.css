@@ -2966,6 +2966,9 @@ textarea {
   }
 }
 @media (max-width: 649px) {
+  .max-s\:h-auto {
+    height: auto;
+  }
   .max-s\:flex {
     display: flex;
   }
