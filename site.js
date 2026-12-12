@@ -641,6 +641,13 @@ document.addEventListener('DOMContentLoaded', () => runPart('lenis', () => {
   const panels = () => [...document.querySelectorAll('.panel')].filter((p) => !p.classList.contains('sf'));
   const slideMode = !!window.PANEL_SLIDES && panels().length > 1;
 
+  // slajdy: przegladarka nie przywraca przewiniecia po odswiezeniu (Safari wskakiwal na 3. panel,
+  // bo wysokosci panelu zmieniaja sie po zaladowaniu); odswiezona strona zaczyna od gory
+  if (slideMode && 'scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+    if (!location.hash) window.scrollTo(0, 0);
+  }
+
   const lenis = new window.Lenis({
     lerp: LERP,
     anchors: true,
