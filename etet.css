@@ -4537,7 +4537,7 @@ p.text-light { opacity: 0.6; }
 .dz-filter[aria-pressed="true"]::after { color: var(--theme-text, #000); }
 
 /* lista po filtrowaniu moze miec 1 kafelek: minimalna wysokosc, zeby footer nie odslanial sie zbyt wczesnie */
-.article-list { min-height: 70vh; min-height: 70svh; }
+.article-list, ul.border-b { min-height: 70vh; min-height: 70svh; }
 
 /* glosarium: pole wyszukiwania nad lista */
 .gl-search {
