@@ -4620,3 +4620,28 @@ p.text-light { opacity: 0.6; }
 .pr-1 { padding-right: 1rem; }
 .leanding-1 { line-height: 1; }
 .pre-line { white-space: pre-line; }
+
+/* ===== COOKIEBOT: czcionka strony (regular 400, bold 500) ===== */
+#CybotCookiebotDialog,
+#CybotCookiebotDialog *,
+#CybotCookiebotDialogBodyUnderlay,
+#CookiebotWidget,
+#CookiebotWidget * {
+  font-family: SuisseIntl, sans-serif !important;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+#CybotCookiebotDialog b,
+#CybotCookiebotDialog strong,
+#CybotCookiebotDialog h1,
+#CybotCookiebotDialog h2,
+#CybotCookiebotDialog h3,
+#CybotCookiebotDialog button,
+#CybotCookiebotDialog .CybotCookiebotDialogBodyLevelButtonLabel,
+#CybotCookiebotDialog #CybotCookiebotDialogBodyContentTitle,
+#CybotCookiebotDialog a#CybotCookiebotDialogBodyLevelDetailsButton,
+#CybotCookiebotDialog #CybotCookiebotDialogBodyButtonDecline,
+#CybotCookiebotDialog #CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll,
+#CybotCookiebotDialog #CybotCookiebotDialogBodyLevelButtonLevelOptinAllowallSelection {
+  font-weight: 500 !important;
+}
