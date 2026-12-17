@@ -4482,7 +4482,9 @@ p.text-light { opacity: 0.6; }
 @media screen and (max-width: 767px) {
   [data-slider] {  --slider-spv: 1.15; --slider-gap: 1em; }
 }
-[data-slider]:last-child { margin-right: 0; }
+/* bez odstepu tylko ostatni kafel; w Collection List kazdy kafel jest jedynym dzieckiem swojego itemu */
+[data-slider]:last-child:not(:only-child) { margin-right: 0; }
+.w-dyn-item:last-child > [data-slider] { margin-right: 0; }
 
 /* ===== 8. UNIWERSALNE data-*: tlo, szerokosc, proporcje (skrypt: site.js, czesc 1) ===== */
 /* klasa .bg-color + data-bg-color, data-scale, klasa .ratio + data-ratio. Podglad w Designerze: designer.css */
