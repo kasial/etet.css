@@ -30,10 +30,10 @@
   --tw-ring-offset-width: 0px;
   --tw-ring-offset-color: #fff;
   --tw-ring-color: #3b82f680;
-  --tw-ring-offset-shadow: 0 0 #0000;
-  --tw-ring-shadow: 0 0 #0000;
-  --tw-shadow: 0 0 #0000;
-  --tw-shadow-colored: 0 0 #0000;
+  --tw-ring-offset-adow: 0 0 #0000;
+  --tw-ring-adow: 0 0 #0000;
+  --tw-adow: 0 0 #0000;
+  --tw-adow-colored: 0 0 #0000;
   --tw-blur: ;
   --tw-brightness: ;
   --tw-contrast: ;
@@ -42,7 +42,7 @@
   --tw-invert: ;
   --tw-saturate: ;
   --tw-sepia: ;
-  --tw-drop-shadow: ;
+  --tw-drop-adow: ;
   --tw-backdrop-blur: ;
   --tw-backdrop-brightness: ;
   --tw-backdrop-contrast: ;
@@ -3128,11 +3128,11 @@ textarea {
   transition: all 0.3s ease-out;
 }
 .sh__gradient {
-  mask-image: linear-gradient(0deg, transparent 0, var(--theme-background));
-  -webkit-mask-image: linear-gradient(0deg, transparent 0, var(--theme-background));
+  mask-image: linear-gradient(0deg, transparent 0, rgb(0,0,0));
+  -webkit-mask-image: linear-gradient(0deg, transparent 0, rgb(0,0,0));
   opacity: 0.5;
   transition: all 0.3s ease-out;
-  background-color: var(--theme-background);
+  /*background-color: var(--theme-background);*/
 }
 .is-light .sh__gradient {
   opacity: 0.6;
